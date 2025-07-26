@@ -61,7 +61,6 @@ const Portfolio = () => {
   return (
     <div className="portfolio">
       <StarsBackground />
-      <div className="space-grid" />
       
       <Header activeSection={activeSection} />
       
