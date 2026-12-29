@@ -52,7 +52,8 @@ export function resolveAssetPath(assetPath) {
 }
 
 /**
- * Formats an ISO date string (YYYY-MM-DD) into a clean readable date.
+ * Formats an ISO date string (YYYY-MM-DD) into a readable date with weekday
+ * so visitors can identify which day a post was published.
  */
 export function formatDisplayDate(dateString) {
   if (!dateString || typeof dateString !== 'string') return '';
@@ -60,6 +61,7 @@ export function formatDisplayDate(dateString) {
   if (Number.isNaN(parsed.getTime())) return dateString;
 
   return parsed.toLocaleDateString('en-US', {
+    weekday: 'short',
     year: 'numeric',
     month: 'short',
     day: 'numeric',

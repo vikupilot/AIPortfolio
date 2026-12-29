@@ -13,7 +13,7 @@ const ExperienceSection = ({ experience }) => {
     <section
       id="experience"
       ref={ref}
-      className={`py-20 sm:py-24 border-b border-zinc-900 transition-all duration-700 ${
+      className={`py-16 sm:py-20 border-b border-stone-200/80 dark:border-slate-800/80 transition-all duration-700 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
@@ -25,9 +25,8 @@ const ExperienceSection = ({ experience }) => {
         />
 
         <div className="relative space-y-6">
-          {/* Subtle vertical timeline line */}
           <div
-            className="hidden md:block absolute left-6 top-6 bottom-6 w-px bg-zinc-800"
+            className="hidden md:block absolute left-6 top-6 bottom-6 w-px bg-stone-200 dark:bg-slate-800"
             aria-hidden="true"
           />
 
@@ -47,14 +46,13 @@ const ExperienceSection = ({ experience }) => {
                 key={item.id || `${item.company}-${item.duration}`}
                 className="relative md:pl-16"
               >
-                {/* Logo / Monogram Node */}
-                <div className="hidden md:flex absolute left-0 top-6 w-12 h-12 rounded-xl overflow-hidden z-10 bg-zinc-950">
+                <div className="hidden md:flex absolute left-0 top-6 w-12 h-12 rounded-xl overflow-hidden z-10">
                   <SmartImage
                     src={item.logo}
                     alt={`${item.company} logo`}
                     fallbackText={item.monogram || item.company?.slice(0, 2).toUpperCase()}
                     className="w-full h-full object-contain p-1.5"
-                    fallbackClassName="w-full h-full text-xs rounded-xl text-sky-400"
+                    fallbackClassName="w-full h-full text-xs rounded-xl text-indigo-600 dark:text-indigo-400"
                   />
                 </div>
 
@@ -68,25 +66,25 @@ const ExperienceSection = ({ experience }) => {
                             alt={`${item.company} logo`}
                             fallbackText={item.monogram || item.company?.slice(0, 2).toUpperCase()}
                             className="w-full h-full object-contain"
-                            fallbackClassName="w-full h-full text-[11px] rounded-lg text-sky-400"
+                            fallbackClassName="w-full h-full text-[11px] rounded-lg text-indigo-600 dark:text-indigo-400"
                           />
                         </div>
-                        <h3 className="text-xl font-semibold text-zinc-50">
+                        <h3 className="text-xl font-semibold text-zinc-900 dark:text-slate-50">
                           {item.role}
                         </h3>
                       </div>
 
-                      <p className="text-base font-medium text-sky-400">
+                      <p className="text-base font-medium text-indigo-600 dark:text-indigo-400">
                         {item.company}
                         {item.project && (
-                          <span className="text-zinc-500 font-normal">
+                          <span className="text-stone-500 dark:text-slate-500 font-normal">
                             {' '}· {item.project}
                           </span>
                         )}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap sm:flex-col sm:items-end gap-2 text-xs font-mono text-zinc-400 shrink-0">
+                    <div className="flex flex-wrap sm:flex-col sm:items-end gap-2 text-xs font-mono text-stone-500 dark:text-slate-400 shrink-0">
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar size={13} aria-hidden="true" />
                         {item.duration}
@@ -99,7 +97,7 @@ const ExperienceSection = ({ experience }) => {
                           </span>
                         )}
                         {item.employmentType && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-zinc-800/80 text-zinc-300">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 dark:bg-slate-800 dark:text-slate-300">
                             <Briefcase size={11} aria-hidden="true" />
                             {item.employmentType}
                           </span>
@@ -109,7 +107,7 @@ const ExperienceSection = ({ experience }) => {
                   </div>
 
                   {item.summary && (
-                    <p className="text-sm text-zinc-400 leading-relaxed mb-5">
+                    <p className="text-sm text-stone-600 dark:text-slate-400 leading-relaxed mb-5">
                       {item.summary}
                     </p>
                   )}
@@ -117,14 +115,14 @@ const ExperienceSection = ({ experience }) => {
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {responsibilities.length > 0 && (
                       <div>
-                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500 mb-3">
+                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-stone-500 dark:text-slate-500 mb-3">
                           Key Responsibilities
                         </h4>
-                        <ul className="space-y-2.5 text-sm text-zinc-300 leading-relaxed">
+                        <ul className="space-y-2.5 text-sm text-stone-700 dark:text-slate-300 leading-relaxed">
                           {responsibilities.map((point, idx) => (
                             <li key={idx} className="flex items-start gap-2.5">
                               <span
-                                className="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-600 shrink-0"
+                                className="mt-2 w-1.5 h-1.5 rounded-full bg-stone-400 dark:bg-slate-600 shrink-0"
                                 aria-hidden="true"
                               />
                               <span>{point}</span>
@@ -136,14 +134,14 @@ const ExperienceSection = ({ experience }) => {
 
                     {achievements.length > 0 && (
                       <div>
-                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-zinc-500 mb-3">
+                        <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-stone-500 dark:text-slate-500 mb-3">
                           Impact &amp; Achievements
                         </h4>
-                        <ul className="space-y-2.5 text-sm text-zinc-300 leading-relaxed">
+                        <ul className="space-y-2.5 text-sm text-stone-700 dark:text-slate-300 leading-relaxed">
                           {achievements.map((point, idx) => (
                             <li key={idx} className="flex items-start gap-2.5">
                               <span
-                                className="mt-2 w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"
+                                className="mt-2 w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400 shrink-0"
                                 aria-hidden="true"
                               />
                               <span>{point}</span>
@@ -155,7 +153,7 @@ const ExperienceSection = ({ experience }) => {
                   </div>
 
                   {technologies.length > 0 && (
-                    <div className="mt-6 pt-5 border-t border-zinc-800/80 flex flex-wrap gap-2">
+                    <div className="mt-6 pt-5 border-t border-stone-200/80 dark:border-slate-800 flex flex-wrap gap-2">
                       {technologies.map((tech) => (
                         <span key={tech} className="tag-pill-mono">
                           {tech}

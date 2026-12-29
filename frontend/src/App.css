@@ -1,4 +1,4 @@
-/* Minimal architectural backdrop & subtle scrollbar styling */
+/* Warm editorial light backdrop & carbon-navy dark backdrop */
 
 .ambient-grid {
   position: fixed;
@@ -6,12 +6,21 @@
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.06), transparent 42%),
-    linear-gradient(to right, rgba(39, 39, 42, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(39, 39, 42, 0.22) 1px, transparent 1px);
-  background-size: 100% 100%, 56px 56px, 56px 56px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.15) 60%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.15) 60%, transparent);
+    radial-gradient(circle at 85% 0%, rgba(79, 70, 229, 0.08), transparent 42%),
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.06), transparent 36%),
+    linear-gradient(to right, rgba(120, 113, 108, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 113, 108, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.12) 65%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.12) 65%, transparent);
+}
+
+.dark .ambient-grid {
+  background-image:
+    radial-gradient(circle at 85% 0%, rgba(99, 102, 241, 0.14), transparent 44%),
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.08), transparent 38%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
 }
 
 ::-webkit-scrollbar {
@@ -19,14 +28,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: rgba(120, 113, 108, 0.35);
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.6);
 }

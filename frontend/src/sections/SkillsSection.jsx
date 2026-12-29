@@ -12,7 +12,7 @@ const SkillsSection = ({ skills }) => {
     <section
       id="skills"
       ref={ref}
-      className={`py-20 sm:py-24 border-b border-zinc-900 transition-all duration-700 ${
+      className={`py-16 sm:py-20 border-b border-stone-200/80 dark:border-slate-800/80 transition-all duration-700 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
@@ -29,10 +29,10 @@ const SkillsSection = ({ skills }) => {
             return (
               <article key={category.id || category.name} className="surface-card p-5">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-9 h-9 rounded-lg bg-zinc-800/80 border border-zinc-700/70 flex items-center justify-center text-sky-400 shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200/80 flex items-center justify-center text-indigo-600 dark:bg-indigo-500/10 dark:border-indigo-400/20 dark:text-indigo-400 shrink-0">
                     <CategoryIcon name={category.icon} className="w-4 h-4" />
                   </div>
-                  <h3 className="text-sm font-semibold text-zinc-100 leading-snug">
+                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-slate-100 leading-snug">
                     {category.name}
                   </h3>
                 </div>
@@ -41,7 +41,7 @@ const SkillsSection = ({ skills }) => {
                   {items.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-zinc-950/80 border border-zinc-800 text-zinc-300"
+                      className="px-2.5 py-1 rounded-lg text-xs font-medium bg-stone-50 border border-stone-200 text-stone-700 dark:bg-slate-950/70 dark:border-slate-800 dark:text-slate-300"
                     >
                       {skill}
                     </span>

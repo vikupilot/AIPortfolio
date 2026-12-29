@@ -3,7 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#fafaf9" />
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vk-portfolio-theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <title>Vivek Kumar Kushwaha | Senior Software Engineer &amp; Tech Content Creator</title>
     <meta
@@ -61,10 +73,11 @@
           "addressCountry": "IN"
         },
         "sameAs": [
-          "https://www.linkedin.com/in/vikupilot",
-          "https://github.com/vikupilot",
+          "https://www.instagram.com/ai.by.viku/",
           "https://www.youtube.com/@AiPulse-v",
           "https://www.instagram.com/vikupilot/",
+          "https://www.linkedin.com/in/vikupilot",
+          "https://github.com/vikupilot",
           "https://linktr.ee/vikupilot"
         ]
       }

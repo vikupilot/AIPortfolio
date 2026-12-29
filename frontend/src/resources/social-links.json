@@ -1,5 +1,35 @@
 [
   {
+    "id": "instagram-ai",
+    "platform": "Instagram · AI & Tech",
+    "icon": "instagram",
+    "handle": "@ai.by.viku",
+    "url": "https://www.instagram.com/ai.by.viku/",
+    "description": "Reels unpacking AI agents, Linux CVEs, OpenSSH bugs, and emerging tech tests.",
+    "showInHero": true,
+    "showInCreatorSection": true
+  },
+  {
+    "id": "youtube",
+    "platform": "YouTube · AiPulse",
+    "icon": "youtube",
+    "handle": "@AiPulse-v",
+    "url": "https://www.youtube.com/@AiPulse-v",
+    "description": "Videos on AI, Agentic AI, Linux security, CVEs, and emerging tech research.",
+    "showInHero": true,
+    "showInCreatorSection": true
+  },
+  {
+    "id": "instagram",
+    "platform": "Instagram · Personal",
+    "icon": "instagram",
+    "handle": "@vikupilot",
+    "url": "https://www.instagram.com/vikupilot/",
+    "description": "Personal profile and link hub updates.",
+    "showInHero": false,
+    "showInCreatorSection": true
+  },
+  {
     "id": "linkedin",
     "platform": "LinkedIn",
     "icon": "linkedin",
@@ -16,26 +46,6 @@
     "handle": "@vikupilot",
     "url": "https://github.com/vikupilot",
     "description": "Open-source experiments, code repositories, and technical prototypes.",
-    "showInHero": true,
-    "showInCreatorSection": true
-  },
-  {
-    "id": "youtube",
-    "platform": "YouTube · AiPulse",
-    "icon": "youtube",
-    "handle": "@AiPulse-v",
-    "url": "https://www.youtube.com/@AiPulse-v",
-    "description": "Videos on AI, Agentic AI, Linux security, CVEs, and emerging tech research.",
-    "showInHero": true,
-    "showInCreatorSection": true
-  },
-  {
-    "id": "instagram",
-    "platform": "Instagram",
-    "icon": "instagram",
-    "handle": "@vikupilot",
-    "url": "https://www.instagram.com/vikupilot/",
-    "description": "Short-form reels covering AI breakthroughs, cybersecurity bugs, robotics, and AGI.",
     "showInHero": true,
     "showInCreatorSection": true
   },

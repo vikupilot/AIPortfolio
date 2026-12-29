@@ -41,7 +41,9 @@ function buildPortfolioData() {
     siteConfig: {
       brand: asObject(siteConfig.brand),
       seo: asObject(siteConfig.seo),
-      navigation: asArray(siteConfig.navigation),
+      defaultView: siteConfig.defaultView || 'content',
+      views: asObject(siteConfig.views),
+      theme: asObject(siteConfig.theme),
       sections: asObject(siteConfig.sections),
       heroActions: asObject(siteConfig.heroActions),
       contentLibrary: asObject(siteConfig.contentLibrary),

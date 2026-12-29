@@ -19,7 +19,7 @@ const SmartImage = ({
   if (!resolved || hasError) {
     return (
       <div
-        className={`flex items-center justify-center bg-zinc-900 border border-zinc-800 text-zinc-300 font-mono font-semibold ${fallbackClassName}`}
+        className={`flex items-center justify-center bg-stone-100 border border-stone-200 text-stone-700 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200 font-mono font-semibold ${fallbackClassName}`}
         aria-label={alt}
       >
         {fallbackText}

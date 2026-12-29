@@ -10,40 +10,55 @@
   ],
   "entries": [
     {
-      "id": "openssh-release-notes",
-      "title": "OpenSSH Release Notes & Security Reference",
-      "description": "Official OpenSSH release notes and changelog referenced in the latest Instagram reel.",
+      "id": "test-3-openssh-274-issues",
+      "seriesTag": "Test #3",
+      "title": "AI found 274 issues in OpenSSH",
+      "description": "A concise look at AI-assisted security auditing discovering 274 issues in OpenSSH, paired with the official OpenSSH release notes.",
       "category": "Cybersecurity",
       "thumbnail": "/assets/content/cybersecurity.svg",
-      "reelUrl": "https://www.instagram.com/vikupilot/",
-      "videoUrl": "",
+      "publishedDate": "2026-12-29",
       "reportUrl": "https://www.openssh.org/releasenotes.html",
-      "publishedDate": "2026-12-30",
-      "tags": ["OpenSSH", "Cybersecurity", "Release Notes"]
+      "videoUrl": "",
+      "reelUrl": "https://www.instagram.com/reel/DhiVGKapUm2/",
+      "stats": {
+        "views": "1,374",
+        "likes": "35"
+      },
+      "tags": ["OpenSSH", "AI Security", "Cybersecurity", "ai.by.viku"]
     },
     {
-      "id": "linux-cve-2026-159651",
-      "title": "Linux CVE-2026-159651",
-      "description": "Video breakdown of CVE-2026-159651 — the supply-chain backdoor discovered in Debian's anacron package affecting Ubuntu 26.10, Kali Linux, and Debian testing/unstable.",
+      "id": "test-2-linux-anacron-backdoor",
+      "seriesTag": "Test #2",
+      "title": "Linux anacron backdoor (CVE-2026-159651)",
+      "description": "Breakdown of CVE-2026-159651 — the supply-chain backdoor discovered in Debian's anacron package affecting Ubuntu 26.10, Kali Linux, and Debian testing/unstable.",
       "category": "Cybersecurity",
       "thumbnail": "/assets/content/cybersecurity.svg",
-      "reelUrl": "",
-      "videoUrl": "https://www.youtube.com/watch?v=lD5k7fNw4M0",
+      "publishedDate": "2026-12-26",
       "reportUrl": "https://www.cve.org/CVERecord?id=CVE-2026-159651",
-      "publishedDate": "",
-      "tags": ["Linux", "CVE-2026-159651", "Security", "AiPulse"]
+      "videoUrl": "https://www.youtube.com/watch?v=lD5k7fNw4M0",
+      "reelUrl": "https://www.instagram.com/reel/DhaG4DNT6q3/",
+      "stats": {
+        "views": "1,947",
+        "likes": "70"
+      },
+      "tags": ["Linux", "CVE-2026-159651", "Supply Chain", "AiPulse"]
     },
     {
-      "id": "agent-vs-hacker",
-      "title": "Agent vs Hacker",
-      "description": "Video exploration of AI agents and adversarial hacking dynamics — published on AiPulse.",
+      "id": "test-1-microsoft-hackers-vs-ai-agents",
+      "seriesTag": "Test #1",
+      "title": "Microsoft hackers vs AI agents",
+      "description": "Exploring the showdown between real-world hackers and autonomous AI agents in modern cybersecurity defense and offense.",
       "category": "Agentic AI",
       "thumbnail": "/assets/content/agentic-ai.svg",
-      "reelUrl": "",
-      "videoUrl": "https://www.youtube.com/watch?v=rkC4qT1p3y8",
+      "publishedDate": "2026-12-25",
       "reportUrl": "",
-      "publishedDate": "",
-      "tags": ["Agentic AI", "Cybersecurity", "AiPulse"]
+      "videoUrl": "https://www.youtube.com/watch?v=rkC4qT1p3y8",
+      "reelUrl": "https://www.instagram.com/reel/DhWNO_azSuB/",
+      "stats": {
+        "views": "1,863",
+        "likes": "68"
+      },
+      "tags": ["Agentic AI", "Cybersecurity", "Microsoft", "AiPulse"]
     }
   ]
 }
