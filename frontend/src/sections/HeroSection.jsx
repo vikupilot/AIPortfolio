@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, Briefcase, FileText, Mail, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, Briefcase, Download, FileText, Mail, MapPin, Sparkles } from 'lucide-react';
 import SocialIcon from '../components/SocialIcon';
 import SmartImage from '../components/SmartImage';
 import { getExternalLinkProps, isSafeUrl, resolveAssetPath } from '../utils/urls';
@@ -127,15 +127,27 @@ const HeroSection = ({
               ) : (
                 <>
                   {canOpenResume ? (
-                    <a
-                      href={resumeHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-solid"
-                    >
-                      <FileText size={16} aria-hidden="true" />
-                      <span>{heroActions?.resume?.label || 'View Resume'}</span>
-                    </a>
+                    <>
+                      <a
+                        href={resumeHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-solid"
+                      >
+                        <FileText size={16} aria-hidden="true" />
+                        <span>{heroActions?.resume?.label || 'View Resume'}</span>
+                      </a>
+                      <a
+                        href={resumeHref}
+                        download="Vivek_Kumar_Kushwaha_Resume.pdf"
+                        className="btn-outline"
+                        aria-label="Download Resume PDF"
+                        title="Download Resume PDF"
+                      >
+                        <Download size={15} aria-hidden="true" />
+                        <span>Download</span>
+                      </a>
+                    </>
                   ) : (
                     <button
                       type="button"
