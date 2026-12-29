@@ -7,7 +7,14 @@
     "duration": "05/2025 – Present",
     "featured": true,
     "description": "High-throughput supply chain planning backend and modular application framework enabling reusable components, independently deployable modules, and real-time Logility data synchronization.",
-    "technologies": ["Java", "Spring Boot", "Microservices", "React", "Redux", "System Design"],
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "Microservices",
+      "React",
+      "Redux",
+      "System Design"
+    ],
     "achievements": [
       "Scaled high-volume upload/download processing pipelines to 250,000 records/sec (≈60× improvement).",
       "Cut new application onboarding from 2 days to under 30 minutes via the SCASH modular framework.",
@@ -27,7 +34,12 @@
     "duration": "2025 – Present",
     "featured": true,
     "description": "Agentic workflow framework designed to automatically generate and maintain Cucumber integration tests, streamlining QA workflows and elevating engineering productivity.",
-    "technologies": ["Agentic Workflows", "Java", "Cucumber", "Test Automation"],
+    "technologies": [
+      "Agentic Workflows",
+      "Java",
+      "Cucumber",
+      "Test Automation"
+    ],
     "achievements": [
       "Automates Cucumber test generation and ongoing maintenance using agentic workflows.",
       "Reduces repetitive test authoring overhead for enterprise microservice integrations."
@@ -46,7 +58,14 @@
     "duration": "09/2021 – 05/2025",
     "featured": true,
     "description": "Central configuration-driven integration layer bridging Duck Creek and 25+ enterprise services, paired with 6+ Lightweight Data Services (LDS) and automated Azure-to-SAP transfers.",
-    "technologies": ["Java", "Spring Boot", "REST APIs", "Azure", "Redis", "Kafka"],
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "REST APIs",
+      "Azure",
+      "Redis",
+      "Kafka"
+    ],
     "achievements": [
       "Enabled zero-code-change service onboarding through configuration-driven routing and authentication.",
       "Built 6+ LDS microservices transforming Duck Creek data into Allstate's claims domain model.",
@@ -66,7 +85,13 @@
     "duration": "09/2021 – 05/2025",
     "featured": false,
     "description": "Dedicated MongoDB-backed lookup microservice enabling Duck Creek to verify existing policyholders by Vehicle Identification Number (VIN) during quote generation.",
-    "technologies": ["Java", "Spring Boot", "MongoDB", "REST APIs", "Microservices"],
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "MongoDB",
+      "REST APIs",
+      "Microservices"
+    ],
     "achievements": [
       "Built end-to-end from scratch for real-time policyholder detection during quote flows.",
       "Prevented incorrect new-customer incentive payouts."
@@ -85,7 +110,16 @@
     "duration": "08/2019 – 09/2021",
     "featured": false,
     "description": "Enterprise document migration services, OpenText portal enhancements with Grafana monitoring, Liquibase database versioning, and SaltStack provisioning automation.",
-    "technologies": ["Java", "REST APIs", "Liquibase", "SaltStack", "Jinja", "YAML", "Grafana", "Linux"],
+    "technologies": [
+      "Java",
+      "REST APIs",
+      "Liquibase",
+      "SaltStack",
+      "Jinja",
+      "YAML",
+      "Grafana",
+      "Linux"
+    ],
     "achievements": [
       "Automated provisioning and configuration of 8+ OpenText applications across 100+ on-premise servers.",
       "Added timeline visualization and real-time Grafana monitoring for migration tracking.",
@@ -105,7 +139,12 @@
     "duration": "01/2019 – 05/2019",
     "featured": false,
     "description": "Backend APIs across HRM, CRM, Finance, and Materials Management ERP modules, accompanied by an XML metadata-driven utility that dynamically created database tables.",
-    "technologies": ["Java", "REST APIs", "SQL", "XML"],
+    "technologies": [
+      "Java",
+      "REST APIs",
+      "SQL",
+      "XML"
+    ],
     "achievements": [
       "Delivered cross-module REST APIs enabling seamless data exchange across ERP subsystems.",
       "Automated dynamic table generation from XML schemas to reduce manual database setup."
@@ -114,5 +153,29 @@
     "logo": "",
     "githubUrl": "",
     "externalUrl": ""
+  },
+  {
+    "id": "aiportfolio",
+    "name": "AIPortfolio — Creator + Engineering Portfolio",
+    "organization": "Personal Project",
+    "category": "AI & Content",
+    "duration": "2026 – Present",
+    "featured": true,
+    "description": "JSON-driven static portfolio unifying @ai.by.viku content library (reels, videos, primary-source reports) with senior engineering profile. Daily automated reel stats update and GitHub Pages deployment.",
+    "technologies": [
+      "React",
+      "GitHub Actions",
+      "GitHub Pages",
+      "Instagram Insights"
+    ],
+    "achievements": [
+      "Live at vikupilot.github.io/AIPortfolio, linked from all Instagram bios.",
+      "Each episode links reel, YouTube video and original report."
+    ],
+    "image": "",
+    "logo": "",
+    "githubUrl": "https://github.com/vikupilot/AIPortfolio",
+    "externalUrl": "https://vikupilot.github.io/AIPortfolio",
+    "visibilityNote": "Public"
   }
 ]

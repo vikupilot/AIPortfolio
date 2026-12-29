@@ -18,8 +18,7 @@
   "profileImage": "/assets/profile.jpg",
   "profileImageAlt": "Vivek Kumar Kushwaha — Senior Software Engineer & Tech Content Creator",
   "resumeUrl": "/assets/Vivek_Kumar_Kushwaha_Resume.pdf",
-  "resumeAvailable": false,
-  "resumePlaceholderNote": "Drop your PDF at frontend/public/assets/Vivek_Kumar_Kushwaha_Resume.pdf and set resumeAvailable: true in profile.json.",
+  "resumeAvailable": true,
   "about": {
     "eyebrow": "About Me",
     "title": "Engineering Depth Meets Technical Storytelling",
@@ -51,10 +50,22 @@
       }
     ],
     "stats": [
-      { "value": "7+", "label": "Years of Experience" },
-      { "value": "250K/s", "label": "Peak Pipeline Throughput (≈60×)" },
-      { "value": "30+", "label": "Enterprise Services Integrated" },
-      { "value": "Top 10", "label": "Ferguson Values Award (200+)" }
+      {
+        "value": "7+",
+        "label": "Years of Experience"
+      },
+      {
+        "value": "250K/s",
+        "label": "Peak Pipeline Throughput (≈60×)"
+      },
+      {
+        "value": "30+",
+        "label": "Enterprise Services Integrated"
+      },
+      {
+        "value": "Top 10",
+        "label": "Ferguson Values Award (200+)"
+      }
     ],
     "interests": [
       "Agentic AI",
