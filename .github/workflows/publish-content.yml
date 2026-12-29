@@ -21,7 +21,7 @@ on:
           - Robotics
           - Research
       series_tag:
-        description: "Series label e.g. Test #4 (optional)"
+        description: "Series label e.g. Ep. 04 (optional)"
         required: false
         type: string
         default: ""

@@ -5,7 +5,7 @@
     "icon": "instagram",
     "handle": "@ai.by.viku",
     "url": "https://www.instagram.com/ai.by.viku/",
-    "description": "Reels unpacking AI agents, Linux CVEs, OpenSSH bugs, and emerging tech tests.",
+    "description": "Reels unpacking AI agents, Linux CVEs, OpenSSH bugs, and emerging tech stories.",
     "showInHero": true,
     "showInCreatorSection": true
   },
@@ -25,7 +25,7 @@
     "icon": "instagram",
     "handle": "@vikupilot",
     "url": "https://www.instagram.com/vikupilot/",
-    "description": "Personal profile and link hub updates.",
+    "description": "Personal profile and updates.",
     "showInHero": false,
     "showInCreatorSection": true
   },
@@ -48,26 +48,5 @@
     "description": "Open-source experiments, code repositories, and technical prototypes.",
     "showInHero": true,
     "showInCreatorSection": true
-  },
-  {
-    "id": "linktree",
-    "platform": "Linktree",
-    "icon": "globe",
-    "handle": "linktr.ee/vikupilot",
-    "url": "https://linktr.ee/vikupilot",
-    "description": "Quick hub of latest reels, videos, and featured reference links.",
-    "showInHero": false,
-    "showInCreatorSection": true
-  },
-  {
-    "id": "leetcode",
-    "platform": "LeetCode",
-    "icon": "code",
-    "handle": "LeetCode Profile",
-    "url": "https://leetcode.com/",
-    "description": "Data structures, algorithms, and competitive problem-solving practice.",
-    "showInHero": false,
-    "showInCreatorSection": true,
-    "isPlaceholder": true
   }
 ]

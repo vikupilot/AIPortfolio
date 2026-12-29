@@ -11,7 +11,7 @@
   "entries": [
     {
       "id": "test-3-openssh-274-issues",
-      "seriesTag": "Test #3",
+      "seriesTag": "Ep. 03",
       "title": "AI found 274 issues in OpenSSH",
       "description": "A concise look at AI-assisted security auditing discovering 274 issues in OpenSSH, paired with the official OpenSSH release notes.",
       "category": "Cybersecurity",
@@ -28,7 +28,7 @@
     },
     {
       "id": "test-2-linux-anacron-backdoor",
-      "seriesTag": "Test #2",
+      "seriesTag": "Ep. 02",
       "title": "Linux anacron backdoor (CVE-2026-159651)",
       "description": "Breakdown of CVE-2026-159651 — the supply-chain backdoor discovered in Debian's anacron package affecting Ubuntu 26.10, Kali Linux, and Debian testing/unstable.",
       "category": "Cybersecurity",
@@ -45,7 +45,7 @@
     },
     {
       "id": "test-1-microsoft-hackers-vs-ai-agents",
-      "seriesTag": "Test #1",
+      "seriesTag": "Ep. 01",
       "title": "Microsoft hackers vs AI agents",
       "description": "Exploring the showdown between real-world hackers and autonomous AI agents in modern cybersecurity defense and offense.",
       "category": "Agentic AI",
