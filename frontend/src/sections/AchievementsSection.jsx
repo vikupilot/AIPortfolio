@@ -25,7 +25,7 @@ const AchievementsSection = ({
     <section
       id="recognition"
       ref={ref}
-      className={`py-16 sm:py-20 border-b border-stone-200/80 dark:border-slate-800/80 transition-all duration-700 ${
+      className={`py-16 sm:py-20 scroll-mt-28 border-b border-stone-200/80 dark:border-slate-800/80 transition-all duration-700 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >

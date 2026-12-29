@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { portfolioData } from '../utils/portfolioData';
 import { useTheme } from '../hooks/useTheme';
 import Header from '../sections/Header';
+import SectionNav from '../components/SectionNav';
 import HeroSection from '../sections/HeroSection';
 import AboutSection from '../sections/AboutSection';
 import ExperienceSection from '../sections/ExperienceSection';
@@ -63,6 +64,50 @@ const Portfolio = () => {
 
   const currentViewConfig = siteConfig.views?.[activeView] || {};
 
+  const sectionNavItems = useMemo(() => {
+    if (activeView === 'content') {
+      const items = [];
+      if (sections.hero !== false) items.push({ id: 'home', label: 'Introduction' });
+      if (sections.contentLibrary !== false) {
+        items.push({ id: 'calendar', label: 'Calendar' });
+        items.push({ id: 'content', label: 'Content' });
+      }
+      if (sections.creator !== false) items.push({ id: 'contact', label: 'Contact' });
+      return items;
+    }
+
+    const items = [];
+    if (sections.hero !== false) items.push({ id: 'home', label: 'Overview' });
+    if (sections.about !== false) items.push({ id: 'about', label: 'About' });
+    if (sections.experience !== false && experience.length > 0) {
+      items.push({ id: 'experience', label: 'Experience' });
+    }
+    if (sections.skills !== false && skills.categories?.length > 0) {
+      items.push({ id: 'skills', label: 'Skills' });
+    }
+    if (sections.projects !== false && projects.length > 0) {
+      items.push({ id: 'projects', label: 'Projects' });
+    }
+    const hasRecognition =
+      (sections.achievements !== false && achievements.length > 0) ||
+      (sections.certifications !== false && certifications.length > 0) ||
+      (sections.education !== false && education.length > 0);
+    if (hasRecognition) {
+      items.push({ id: 'recognition', label: 'Credentials' });
+    }
+    if (sections.creator !== false) items.push({ id: 'contact', label: 'Contact' });
+    return items;
+  }, [
+    activeView,
+    sections,
+    experience.length,
+    skills.categories,
+    projects.length,
+    achievements.length,
+    certifications.length,
+    education.length,
+  ]);
+
   return (
     <div className="min-h-screen bg-[#fafaf9] text-zinc-900 dark:bg-[#0b0f17] dark:text-slate-100 relative overflow-x-clip transition-colors duration-200">
       <div className="ambient-grid" aria-hidden="true" />
@@ -75,6 +120,8 @@ const Portfolio = () => {
         isDark={isDark}
         onToggleTheme={toggleTheme}
       />
+
+      <SectionNav key={activeView} items={sectionNavItems} activeView={activeView} />
 
       <main id="main-content" className="relative z-10">
         {sections.hero !== false && (

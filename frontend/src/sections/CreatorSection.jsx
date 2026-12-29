@@ -22,7 +22,7 @@ const CreatorSection = ({
     <section
       id="contact"
       ref={ref}
-      className={`py-16 sm:py-20 transition-all duration-700 ${
+      className={`py-16 sm:py-20 scroll-mt-28 transition-all duration-700 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >

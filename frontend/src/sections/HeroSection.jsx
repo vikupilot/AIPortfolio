@@ -55,7 +55,7 @@ const HeroSection = ({
   return (
     <section
       id="home"
-      className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 border-b border-stone-200/80 dark:border-slate-800/80"
+      className="relative pt-36 pb-16 sm:pt-40 sm:pb-20 scroll-mt-28 border-b border-stone-200/80 dark:border-slate-800/80"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

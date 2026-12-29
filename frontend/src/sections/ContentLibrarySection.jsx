@@ -56,29 +56,31 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
 
   return (
     <section
-      id="content"
       ref={ref}
       className={`py-16 sm:py-20 border-b border-stone-200/80 dark:border-slate-800/80 transition-all duration-700 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <SectionHeader
-          eyebrow={config?.eyebrow || 'Published Series'}
-          title={config?.title || 'Reels, Videos & Research Reports'}
-          subtitle={config?.subtitle}
-        />
+        <div id="calendar" className="scroll-mt-28">
+          <SectionHeader
+            eyebrow={config?.eyebrow || 'Published Series'}
+            title={config?.title || 'Reels, Videos & Research Reports'}
+            subtitle={config?.subtitle}
+          />
 
-        {/* Interactive Content Calendar with green ticks */}
-        <ContentCalendar
-          entries={entries}
-          selectedDate={selectedDate}
-          onSelectDate={handleSelectDate}
-        />
+          {/* Interactive Content Calendar with green ticks */}
+          <ContentCalendar
+            entries={entries}
+            selectedDate={selectedDate}
+            onSelectDate={handleSelectDate}
+          />
+        </div>
 
         {/* Category Filter Tabs */}
         <div
-          className="flex flex-wrap items-center gap-2 mb-6"
+          id="content"
+          className="scroll-mt-28 flex flex-wrap items-center gap-2 mb-6"
           role="tablist"
           aria-label="Filter content by category"
         >
