@@ -4,12 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       title:
-        description: "Post title (required)"
-        required: true
+        description: "Post title (optional)"
+        required: false
         type: string
+        default: ""
       category:
-        description: "Category"
-        required: true
+        description: "Category (optional)"
+        required: false
         type: choice
         default: "Cybersecurity"
         options:
@@ -20,7 +21,7 @@ on:
           - Robotics
           - Research
       series_tag:
-        description: "Optional series label (e.g. Test #4)"
+        description: "Series label e.g. Test #4 (optional)"
         required: false
         type: string
         default: ""
@@ -30,7 +31,7 @@ on:
         type: string
         default: ""
       description:
-        description: "Short summary (1-2 sentences)"
+        description: "Short summary (optional)"
         required: false
         type: string
         default: ""
@@ -50,12 +51,12 @@ on:
         type: string
         default: ""
       tags:
-        description: "Comma-separated tags (e.g. OpenSSH, AI, Security)"
+        description: "Comma-separated tags (optional)"
         required: false
         type: string
         default: ""
       thumbnail:
-        description: "Optional thumbnail path or URL (blank = auto by category)"
+        description: "Thumbnail path or URL (blank = auto by category)"
         required: false
         type: string
         default: ""
@@ -73,6 +74,7 @@ jobs:
           ref: ${{ github.ref_name }}
 
       - name: Add entry to content-library.json
+        id: update_json
         env:
           INPUT_TITLE: ${{ inputs.title }}
           INPUT_CATEGORY: ${{ inputs.category }}
@@ -95,23 +97,38 @@ jobs:
           file_path = Path("frontend/src/resources/content-library.json")
           data = json.loads(file_path.read_text(encoding="utf-8"))
 
-          title = os.environ["INPUT_TITLE"].strip()
-          category = os.environ["INPUT_CATEGORY"].strip() or "AI"
-          series_tag = os.environ["INPUT_SERIES"].strip()
-          desc = os.environ["INPUT_DESC"].strip()
-          report_url = os.environ["INPUT_REPORT"].strip()
-          video_url = os.environ["INPUT_VIDEO"].strip()
-          reel_url = os.environ["INPUT_REEL"].strip()
-          raw_date = os.environ["INPUT_DATE"].strip()
-          raw_tags = os.environ["INPUT_TAGS"].strip()
-          raw_thumb = os.environ["INPUT_THUMB"].strip()
+          title = os.environ.get("INPUT_TITLE", "").strip()
+          category = os.environ.get("INPUT_CATEGORY", "").strip() or "Cybersecurity"
+          series_tag = os.environ.get("INPUT_SERIES", "").strip()
+          desc = os.environ.get("INPUT_DESC", "").strip()
+          report_url = os.environ.get("INPUT_REPORT", "").strip()
+          video_url = os.environ.get("INPUT_VIDEO", "").strip()
+          reel_url = os.environ.get("INPUT_REEL", "").strip()
+          raw_date = os.environ.get("INPUT_DATE", "").strip()
+          raw_tags = os.environ.get("INPUT_TAGS", "").strip()
+          raw_thumb = os.environ.get("INPUT_THUMB", "").strip()
 
+          # If everything meaningful is blank, succeed cleanly without adding an empty card.
+          if not any([title, desc, report_url, video_url, reel_url, series_tag]):
+              print("No content fields provided — skipping update cleanly.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                  out.write("changed=false\n")
+              raise SystemExit(0)
+
+          ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+          today_ist = datetime.datetime.now(ist).date().isoformat()
           if raw_date:
-              datetime.date.fromisoformat(raw_date)
-              pub_date = raw_date
+              try:
+                  datetime.date.fromisoformat(raw_date)
+                  pub_date = raw_date
+              except ValueError:
+                  print(f"Invalid date '{raw_date}' — falling back to today IST ({today_ist}).")
+                  pub_date = today_ist
           else:
-              ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-              pub_date = datetime.datetime.now(ist).date().isoformat()
+              pub_date = today_ist
+
+          if not title:
+              title = series_tag or f"Daily Update ({pub_date})"
 
           thumb_map = {
               "Cybersecurity": "/assets/content/cybersecurity.svg",
@@ -123,10 +140,6 @@ jobs:
           }
           thumbnail = raw_thumb or thumb_map.get(category, "/assets/content/agentic-ai.svg")
 
-          tags = [t.strip() for t in raw_tags.split(",") if t.strip()]
-          if not tags:
-              tags = [category, "ai.by.viku"]
-
           slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
           entry_id = f"{pub_date}-{slug}" if slug else pub_date
 
@@ -137,19 +150,28 @@ jobs:
                   suffix += 1
               entry_id = f"{entry_id}-{suffix}"
 
+          # Only include non-blank fields so empty inputs are never written into JSON.
           entry = {
               "id": entry_id,
-              "seriesTag": series_tag,
               "title": title,
-              "description": desc,
               "category": category,
               "thumbnail": thumbnail,
               "publishedDate": pub_date,
-              "reportUrl": report_url,
-              "videoUrl": video_url,
-              "reelUrl": reel_url,
-              "tags": tags,
           }
+          if series_tag:
+              entry["seriesTag"] = series_tag
+          if desc:
+              entry["description"] = desc
+          if report_url:
+              entry["reportUrl"] = report_url
+          if video_url:
+              entry["videoUrl"] = video_url
+          if reel_url:
+              entry["reelUrl"] = reel_url
+
+          tags = [t.strip() for t in raw_tags.split(",") if t.strip()]
+          if tags:
+              entry["tags"] = tags
 
           entries = data.get("entries", [])
           entries.insert(0, entry)
@@ -163,15 +185,20 @@ jobs:
 
           file_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           print(f"Added entry: {entry_id} ({pub_date})")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("changed=true\n")
+              out.write(f"commit_title={title}\n")
           PY
 
       - name: Commit and push updated content
+        if: steps.update_json.outputs.changed == 'true'
         env:
-          INPUT_TITLE: ${{ inputs.title }}
+          COMMIT_TITLE: ${{ steps.update_json.outputs.commit_title }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add frontend/src/resources/content-library.json
           git diff --cached --quiet && echo "No changes to commit" && exit 0
-          git commit -m "content: publish ${INPUT_TITLE}"
+          git commit -m "content: publish ${COMMIT_TITLE}"
           git push origin "${GITHUB_REF_NAME}"
