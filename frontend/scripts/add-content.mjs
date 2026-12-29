@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency CLI helper to publish a new Reel + YouTube + Report entry.
+ * All fields are optional — blank fields are omitted from JSON.
  * Usage:
  *   node scripts/add-content.mjs
  */
@@ -34,39 +35,45 @@ function todayIST() {
 const rl = readline.createInterface({ input, output });
 
 try {
-  const title = (await rl.question('Title (required): ')).trim();
-  if (!title) throw new Error('Title is required.');
-
+  const rawTitle = (await rl.question('Title (optional): ')).trim();
   const seriesTag = (await rl.question('Series tag (e.g. Test #4, optional): ')).trim();
   const category = (await rl.question('Category [Cybersecurity]: ')).trim() || 'Cybersecurity';
   const defaultDate = todayIST();
   const publishedDate = (await rl.question(`Published date [${defaultDate}]: `)).trim() || defaultDate;
-  const description = (await rl.question('Short description: ')).trim();
+  const description = (await rl.question('Short description (optional): ')).trim();
   const reportUrl = (await rl.question('Report URL (optional): ')).trim();
   const videoUrl = (await rl.question('YouTube URL (optional): ')).trim();
   const reelUrl = (await rl.question('Instagram Reel URL (optional): ')).trim();
   const rawTags = (await rl.question('Tags comma-separated (optional): ')).trim();
 
+  if (!rawTitle && !seriesTag && !description && !reportUrl && !videoUrl && !reelUrl) {
+    console.log('\nNo content fields provided — skipped cleanly without modifying JSON.');
+    process.exit(0);
+  }
+
+  const title = rawTitle || seriesTag || `Daily Update (${publishedDate})`;
   const data = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
   const id = `${publishedDate}-${slug}`;
-  const tags = rawTags
-    ? rawTags.split(',').map((t) => t.trim()).filter(Boolean)
-    : [category, 'ai.by.viku'];
 
+  // Only include non-blank optional fields.
   const entry = {
     id,
-    seriesTag,
     title,
-    description,
     category,
     thumbnail: THUMB_BY_CATEGORY[category] || '/assets/content/agentic-ai.svg',
     publishedDate,
-    reportUrl,
-    videoUrl,
-    reelUrl,
-    tags,
   };
+  if (seriesTag) entry.seriesTag = seriesTag;
+  if (description) entry.description = description;
+  if (reportUrl) entry.reportUrl = reportUrl;
+  if (videoUrl) entry.videoUrl = videoUrl;
+  if (reelUrl) entry.reelUrl = reelUrl;
+
+  const tags = rawTags
+    ? rawTags.split(',').map((t) => t.trim()).filter(Boolean)
+    : [];
+  if (tags.length > 0) entry.tags = tags;
 
   data.entries = [entry, ...(data.entries || [])].sort((a, b) =>
     (b.publishedDate || '').localeCompare(a.publishedDate || '')
