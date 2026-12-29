@@ -67,6 +67,8 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.update_json.outputs.changed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -202,3 +204,14 @@ jobs:
           git diff --cached --quiet && echo "No changes to commit" && exit 0
           git commit -m "content: publish ${COMMIT_TITLE}"
           git push origin "${GITHUB_REF_NAME}"
+
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
+    with:
+      target_ref: ${{ github.ref_name }}

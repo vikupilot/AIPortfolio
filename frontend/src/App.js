@@ -7,7 +7,7 @@ import './App.css';
 function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter basename={process.env.PUBLIC_URL}>
         <Routes>
           <Route path="*" element={<Portfolio />} />
         </Routes>
