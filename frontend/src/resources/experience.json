@@ -1,0 +1,124 @@
+[
+  {
+    "id": "ferguson-gcc",
+    "company": "Ferguson GCC",
+    "logo": "",
+    "monogram": "FG",
+    "role": "Senior Software Engineer",
+    "duration": "05/2025 – Present",
+    "location": "Bengaluru, India",
+    "employmentType": "Full-time",
+    "project": "Application Planning System (APS)",
+    "summary": "Leading backend optimization, modular platform engineering, supply chain data synchronization, and AI-powered integration test automation.",
+    "responsibilities": [
+      "Enhanced APS backend services and UI to improve Logility data synchronization, enabling accurate forecasting, inventory planning, and real-time supply chain visibility.",
+      "Partnered with solution architects to design and build the SCASH modular application framework with reusable components and independently deployable modules.",
+      "Building an AI-powered integration testing framework using agentic workflows to generate and maintain Cucumber tests."
+    ],
+    "achievements": [
+      "Optimized high-volume data processing pipelines, increasing throughput to 250,000 upload/download records per second (≈60× improvement).",
+      "Reduced new application onboarding time from 2 days to under 30 minutes through the SCASH modular framework.",
+      "Redesigned Dynamic Search to support bulk multi-value search (100+ values), reducing manual effort and improving user productivity by approximately 50%."
+    ],
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "Microservices",
+      "React",
+      "Redux",
+      "Agentic Workflows",
+      "Cucumber",
+      "System Design"
+    ]
+  },
+  {
+    "id": "allstate",
+    "company": "Allstate Solutions Private Limited",
+    "logo": "",
+    "monogram": "AS",
+    "role": "Software Engineer II",
+    "duration": "09/2021 – 05/2025",
+    "location": "Bengaluru, India",
+    "employmentType": "Full-time",
+    "project": "Allstate Business Integration",
+    "summary": "Owned enterprise integration platforms connecting Duck Creek with 25+ enterprise services, designing configuration-driven routing and microservices from scratch.",
+    "responsibilities": [
+      "Owned the ABI Orchestration platform, providing a single integration layer between Duck Creek and 25+ enterprise services through configuration-driven routing and authentication.",
+      "Owned multiple enterprise integration applications in production, leading feature delivery, release management, incident resolution, and vulnerability remediation."
+    ],
+    "achievements": [
+      "Enabled enterprise service onboarding without application code changes via configuration-driven routing and authentication.",
+      "Built 6+ Lightweight Data Services (LDS) from scratch, exposing REST APIs that transformed Duck Creek data into Allstate's claims domain model.",
+      "Automated Azure-to-SAP file transfers through a scheduled integration service with email notifications, preventing duplicate execution across multiple application instances.",
+      "Built a VIN-based policy lookup microservice from scratch using MongoDB, helping Duck Creek identify existing policyholders during quote generation and prevent incorrect new-customer incentive payouts."
+    ],
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "REST APIs",
+      "Microservices",
+      "Azure",
+      "MongoDB",
+      "Redis",
+      "Kafka",
+      "Docker",
+      "Kubernetes"
+    ]
+  },
+  {
+    "id": "tcs",
+    "company": "Tata Consultancy Services",
+    "logo": "",
+    "monogram": "TCS",
+    "role": "Software Engineer",
+    "duration": "08/2019 – 09/2021",
+    "location": "India",
+    "employmentType": "Full-time",
+    "project": "Credit Suisse Banking Record Management (BRM)",
+    "summary": "Built enterprise record migration services, CI/CD database versioning, and infrastructure provisioning automation across 100+ servers.",
+    "responsibilities": [
+      "Developed backend services and REST APIs for the ELAR-to-InfoArchive migration platform, enabling secure document migration and OpenText integration.",
+      "Enhanced the OpenText migration portal with timeline visualization, Grafana integration, and real-time monitoring capabilities."
+    ],
+    "achievements": [
+      "Implemented Liquibase-based database versioning and automated schema migrations through CI/CD pipelines for consistent, traceable deployments.",
+      "Developed SaltStack automation using Jinja, YAML, and Linux to provision and configure 8+ OpenText applications across 100+ on-premise servers."
+    ],
+    "technologies": [
+      "Java",
+      "Spring",
+      "REST APIs",
+      "Liquibase",
+      "SaltStack",
+      "Jinja",
+      "YAML",
+      "Linux",
+      "Grafana",
+      "CI/CD"
+    ]
+  },
+  {
+    "id": "xelpmoc",
+    "company": "Xelpmoc Design and Tech",
+    "logo": "",
+    "monogram": "XD",
+    "role": "Intern",
+    "duration": "01/2019 – 05/2019",
+    "location": "India",
+    "employmentType": "Internship",
+    "project": "ERP",
+    "summary": "Contributed backend APIs and metadata-driven schema automation across core enterprise ERP modules.",
+    "responsibilities": [
+      "Developed backend features and REST APIs across ERP modules including HRM, CRM, Finance, and Materials Management (MM)."
+    ],
+    "achievements": [
+      "Built a metadata-driven utility that dynamically generated database tables from XML schema definitions, reducing manual database setup for configurable ERP modules."
+    ],
+    "technologies": [
+      "Java",
+      "REST APIs",
+      "SQL",
+      "XML"
+    ]
+  }
+]

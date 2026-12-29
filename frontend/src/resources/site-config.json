@@ -1,0 +1,91 @@
+{
+  "brand": {
+    "name": "Vivek Kumar Kushwaha",
+    "shortName": "VK",
+    "logoAccent": ".",
+    "tagline": "Senior Software Engineer & Tech Content Creator"
+  },
+  "seo": {
+    "title": "Vivek Kumar Kushwaha | Tech Content Creator & Senior Software Engineer",
+    "description": "Portfolio of Vivek Kumar Kushwaha — explore my tech content creation journey (@ai.by.viku & AiPulse) covering AI, Agentic AI, Cybersecurity, Linux, and Robotics, or switch to my Senior Software Engineer career summary.",
+    "keywords": [
+      "Vivek Kumar Kushwaha",
+      "ai.by.viku",
+      "AiPulse",
+      "Senior Software Engineer",
+      "Java",
+      "Spring Boot",
+      "Microservices",
+      "System Design",
+      "Agentic AI",
+      "Tech Content Creator",
+      "Cybersecurity",
+      "Distributed Systems"
+    ],
+    "author": "Vivek Kumar Kushwaha",
+    "siteUrl": "https://vikupilot.github.io/AIPortfolio",
+    "ogImage": "/assets/og-preview.svg",
+    "twitterHandle": "@vikupilot",
+    "locale": "en_US"
+  },
+  "defaultView": "content",
+  "views": {
+    "content": {
+      "id": "content",
+      "label": "Content Creation",
+      "shortLabel": "Content",
+      "eyebrow": "Tech Content Creator · @ai.by.viku & AiPulse",
+      "headline": "Breaking down AI, cybersecurity & emerging tech.",
+      "description": "Welcome to my portfolio. This side highlights my content creation journey — short-form Instagram reels, YouTube deep dives, and source reports. Switch anytime to view my 7+ year Senior Software Engineer career summary.",
+      "switchButtonLabel": "View Professional Summary"
+    },
+    "professional": {
+      "id": "professional",
+      "label": "Professional Summary",
+      "shortLabel": "Engineering",
+      "eyebrow": "Senior Software Engineer · 7+ Years Experience",
+      "headline": "Building scalable distributed systems & agentic workflows.",
+      "description": "Welcome to my engineering profile — Java, Spring Boot, Microservices, React, Azure, Kubernetes, and AI-powered test automation. Switch back anytime to explore my reels, videos, and research reports.",
+      "switchButtonLabel": "View Content Creation"
+    }
+  },
+  "theme": {
+    "defaultMode": "light",
+    "storageKey": "vk-portfolio-theme"
+  },
+  "sections": {
+    "hero": true,
+    "about": true,
+    "experience": true,
+    "skills": true,
+    "projects": true,
+    "achievements": true,
+    "certifications": true,
+    "education": true,
+    "creator": true,
+    "contentLibrary": true,
+    "contact": true
+  },
+  "heroActions": {
+    "primary": { "label": "Explore My Work", "target": "#projects" },
+    "resume": { "label": "View Resume" },
+    "secondary": { "label": "Connect With Me", "target": "#contact" }
+  },
+  "contentLibrary": {
+    "eyebrow": "Published Series",
+    "title": "Reels, Videos & Research Reports",
+    "subtitle": "Every post pairs the original video/reel with source reports and the exact date it was published.",
+    "emptyMessage": "No entries published in this category yet.",
+    "defaultReportLabel": "Report",
+    "defaultVideoLabel": "YouTube",
+    "defaultReelLabel": "Reel",
+    "unavailableLabel": "Soon",
+    "showSampleBanner": false
+  },
+  "footer": {
+    "bio": "Building scalable distributed systems by day and breaking down AI, Agentic AI, cybersecurity, robotics, and emerging tech research for curious engineers.",
+    "copyrightHolder": "Vivek Kumar Kushwaha",
+    "lastUpdated": "December 2026",
+    "note": "JSON-driven static portfolio — zero backend or database required."
+  }
+}

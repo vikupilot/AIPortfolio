@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0f1117"/>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e2430" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <circle cx="615" cy="150" r="165" fill="#818cf8" fill-opacity="0.08"/>
+  <rect x="520" y="88" width="175" height="214" rx="12" fill="#18181b" stroke="#818cf8" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M550 132 H665 M550 162 H665 M550 192 H635 M550 232 H665 M550 262 H610" stroke="#a1a1aa" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+  <text x="56" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#818cf8" letter-spacing="2">RESEARCH</text>
+  <text x="56" y="384" font-family="Inter, sans-serif" font-size="30" font-weight="700" fill="#fafafa">AI &amp; AGI Paper Digest</text>
+</svg>

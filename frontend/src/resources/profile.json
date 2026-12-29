@@ -1,0 +1,74 @@
+{
+  "name": "Vivek Kumar Kushwaha",
+  "greeting": "Senior Software Engineer · Tech Content Creator",
+  "headline": "Building scalable distributed systems & unpacking frontier technology.",
+  "roles": [
+    "Senior Software Engineer",
+    "Tech Content Creator"
+  ],
+  "shortIntro": "7+ years crafting high-throughput Java, Spring Boot, Microservices, and cloud-native platforms — plus creating concise content and research reports on AI, Agentic AI, AGI, Cybersecurity, Robotics, and emerging engineering.",
+  "experienceBadge": "7+ Years Experience",
+  "location": "Bengaluru, Karnataka, India",
+  "email": "kumarsinghvivek47@gmail.com",
+  "phone": "+91 9546663973",
+  "availability": {
+    "show": true,
+    "label": "Open to engineering collaborations & tech creator partnerships"
+  },
+  "profileImage": "/assets/profile.jpg",
+  "profileImageAlt": "Vivek Kumar Kushwaha — Senior Software Engineer & Tech Content Creator",
+  "resumeUrl": "/assets/Vivek_Kumar_Kushwaha_Resume.pdf",
+  "resumeAvailable": false,
+  "resumePlaceholderNote": "Drop your PDF at frontend/public/assets/Vivek_Kumar_Kushwaha_Resume.pdf and set resumeAvailable: true in profile.json.",
+  "about": {
+    "eyebrow": "About Me",
+    "title": "Engineering Depth Meets Technical Storytelling",
+    "paragraphs": [
+      "I am a Senior Software Engineer based in Bengaluru with 7+ years of experience designing and scaling distributed systems, microservices, and enterprise integration platforms across Java, Spring Boot, React, Azure, and Kubernetes.",
+      "Across roles at Ferguson GCC, Allstate Solutions Private Limited, Tata Consultancy Services, and Xelpmoc Design and Tech, I have focused on high-throughput data processing, configuration-driven platforms, developer productivity, and most recently, AI-powered integration testing using agentic workflows.",
+      "Beyond production systems, I share technology content and research reports exploring AI, Agentic AI, AGI, cybersecurity, robotics, software bugs, and emerging research papers — turning complex engineering ideas into clear, accessible takeaways."
+    ],
+    "pillars": [
+      {
+        "icon": "layers",
+        "title": "Distributed Systems & Backend",
+        "description": "Production Java, Spring Boot, microservices, Kafka, Redis, and high-throughput ingestion pipelines designed for reliability and scale."
+      },
+      {
+        "icon": "cpu",
+        "title": "AI & Agentic Workflows",
+        "description": "Applying agentic workflows to automate integration testing and exploring emerging patterns across AI, AGI, and developer tooling."
+      },
+      {
+        "icon": "cloud",
+        "title": "Cloud-Native Platforms",
+        "description": "Hands-on experience with Azure, Kubernetes, Docker, CI/CD pipelines, and observability with Grafana, Datadog, Splunk, and Prometheus."
+      },
+      {
+        "icon": "sparkles",
+        "title": "Tech Content Creation",
+        "description": "Publishing reels, breakdowns, and structured research reports on AI, cybersecurity, robotics, and engineering innovations."
+      }
+    ],
+    "stats": [
+      { "value": "7+", "label": "Years of Experience" },
+      { "value": "250K/s", "label": "Peak Pipeline Throughput (≈60×)" },
+      { "value": "30+", "label": "Enterprise Services Integrated" },
+      { "value": "Top 10", "label": "Ferguson Values Award (200+)" }
+    ],
+    "interests": [
+      "Agentic AI",
+      "AGI & Research Papers",
+      "Cybersecurity & Bugs",
+      "Robotics",
+      "Distributed Systems",
+      "System Design",
+      "Emerging Technologies"
+    ]
+  },
+  "contact": {
+    "eyebrow": "Get In Touch",
+    "title": "Let's Connect & Collaborate",
+    "subtitle": "Interested in discussing distributed systems, engineering opportunities, technical collaborations, or content creator partnerships? Reach out directly via email or social channels."
+  }
+}

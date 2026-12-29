@@ -1,80 +1,155 @@
-import React, { useState, useEffect } from 'react';
-import { mockData } from '../mock';
-import Header from './Header';
-import Hero from './Hero';
-import About from './About';
-import Experience from './Experience';
-import Skills from './Skills';
-import Projects from './Projects';
-import Education from './Education';
-import Contact from './Contact';
-import Footer from './Footer';
-import StarsBackground from './StarsBackground';
+import React, { useEffect, useState } from 'react';
+import { portfolioData } from '../utils/portfolioData';
+import { useTheme } from '../hooks/useTheme';
+import Header from '../sections/Header';
+import HeroSection from '../sections/HeroSection';
+import AboutSection from '../sections/AboutSection';
+import ExperienceSection from '../sections/ExperienceSection';
+import SkillsSection from '../sections/SkillsSection';
+import ProjectsSection from '../sections/ProjectsSection';
+import AchievementsSection from '../sections/AchievementsSection';
+import ContentLibrarySection from '../sections/ContentLibrarySection';
+import CreatorSection from '../sections/CreatorSection';
+import Footer from '../sections/Footer';
+
+const getInitialView = (defaultView) => {
+  if (typeof window === 'undefined') return defaultView;
+  const hash = window.location.hash.replace('#', '');
+  if (hash === 'professional' || hash === 'engineering') return 'professional';
+  if (hash === 'content' || hash === 'creator') return 'content';
+  return defaultView;
+};
 
 const Portfolio = () => {
-  const [loading, setLoading] = useState(true);
-  const [activeSection, setActiveSection] = useState('home');
+  const {
+    siteConfig,
+    profile,
+    experience,
+    skills,
+    projects,
+    achievements,
+    certifications,
+    education,
+    socialLinks,
+    contentLibrary,
+  } = portfolioData;
+
+  const sections = siteConfig.sections || {};
+  const defaultView = siteConfig.defaultView || 'content';
+
+  const [activeView, setActiveView] = useState(() => getInitialView(defaultView));
+  const { isDark, toggleTheme } = useTheme(
+    siteConfig.theme?.defaultMode || 'light',
+    siteConfig.theme?.storageKey || 'vk-portfolio-theme'
+  );
+
+  const handleViewChange = (nextView) => {
+    setActiveView(nextView);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', `#${nextView}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
-    // Simulate loading
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2000);
+    if (siteConfig.seo?.title) {
+      document.title = siteConfig.seo.title;
+    }
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription && siteConfig.seo?.description) {
+      metaDescription.setAttribute('content', siteConfig.seo.description);
+    }
+  }, [siteConfig.seo]);
 
-    // Intersection Observer for active section
-    const observerOptions = {
-      root: null,
-      rootMargin: '-50% 0px -50% 0px',
-      threshold: 0
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    }, observerOptions);
-
-    // Observe sections after loading
-    setTimeout(() => {
-      const sections = document.querySelectorAll('section[id]');
-      sections.forEach((section) => observer.observe(section));
-    }, 2500);
-
-    return () => {
-      clearTimeout(timer);
-      observer.disconnect();
-    };
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="loading-screen">
-        <div className="loading-text">
-          Initializing Systems...
-        </div>
-      </div>
-    );
-  }
+  const currentViewConfig = siteConfig.views?.[activeView] || {};
 
   return (
-    <div className="portfolio">
-      <StarsBackground />
-      
-      <Header activeSection={activeSection} />
-      
-      <main>
-        <Hero data={mockData.personal} />
-        <About data={mockData.personal} />
-        <Experience data={mockData.experience} />
-        <Skills data={mockData.skills} />
-        <Projects data={mockData.projects} />
-        <Education data={mockData.education} />
-        <Contact data={mockData.personal} />
+    <div className="min-h-screen bg-[#fafaf9] text-zinc-900 dark:bg-[#0b0f17] dark:text-slate-100 relative overflow-x-clip transition-colors duration-200">
+      <div className="ambient-grid" aria-hidden="true" />
+
+      <Header
+        brand={siteConfig.brand}
+        activeView={activeView}
+        onViewChange={handleViewChange}
+        views={siteConfig.views}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
+      />
+
+      <main id="main-content" className="relative z-10">
+        {sections.hero !== false && (
+          <HeroSection
+            profile={profile}
+            heroActions={siteConfig.heroActions}
+            socialLinks={socialLinks}
+            activeView={activeView}
+            viewConfig={currentViewConfig}
+            onSwitchView={handleViewChange}
+            contentEntries={contentLibrary.entries}
+          />
+        )}
+
+        {activeView === 'content' ? (
+          <>
+            {sections.contentLibrary !== false && (
+              <ContentLibrarySection
+                contentLibrary={contentLibrary}
+                config={siteConfig.contentLibrary}
+              />
+            )}
+
+            {sections.creator !== false && (
+              <CreatorSection
+                socialLinks={socialLinks}
+                profile={profile}
+                onSwitchView={handleViewChange}
+                switchLabel={currentViewConfig?.switchButtonLabel}
+                switchTarget="professional"
+              />
+            )}
+          </>
+        ) : (
+          <>
+            {sections.about !== false && <AboutSection about={profile.about} />}
+
+            {sections.experience !== false && (
+              <ExperienceSection experience={experience} />
+            )}
+
+            {sections.skills !== false && <SkillsSection skills={skills} />}
+
+            {sections.projects !== false && <ProjectsSection projects={projects} />}
+
+            <AchievementsSection
+              achievements={achievements}
+              certifications={certifications}
+              education={education}
+              showAchievements={sections.achievements !== false}
+              showCertifications={sections.certifications !== false}
+              showEducation={sections.education !== false}
+            />
+
+            {sections.creator !== false && (
+              <CreatorSection
+                socialLinks={socialLinks}
+                profile={profile}
+                onSwitchView={handleViewChange}
+                switchLabel={currentViewConfig?.switchButtonLabel}
+                switchTarget="content"
+              />
+            )}
+          </>
+        )}
       </main>
-      
-      <Footer data={mockData.personal} />
+
+      <Footer
+        brand={siteConfig.brand}
+        footer={siteConfig.footer}
+        activeView={activeView}
+        onViewChange={handleViewChange}
+        views={siteConfig.views}
+        socialLinks={socialLinks}
+      />
     </div>
   );
 };

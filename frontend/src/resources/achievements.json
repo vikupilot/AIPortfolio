@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ferguson-values-award-2025",
+    "title": "Ferguson Values Award — \"Find a Way to Say Yes\"",
+    "issuer": "Ferguson India GCC",
+    "date": "2025",
+    "highlight": "Top 10 of 200+",
+    "description": "Recognized among 10 employees out of 200+ in the Ferguson India GCC for exemplifying the \"Find a Way to Say Yes\" core value."
+  },
+  {
+    "id": "gate-2019",
+    "title": "Qualified GATE 2019",
+    "issuer": "Graduate Aptitude Test in Engineering",
+    "date": "2019",
+    "highlight": "National Exam",
+    "description": "Qualified the national-level Graduate Aptitude Test in Engineering (GATE) examination."
+  },
+  {
+    "id": "algoexpert-100",
+    "title": "100 Algorithmic Coding Problems",
+    "issuer": "AlgoExpert",
+    "date": "Continuous",
+    "highlight": "DSA",
+    "description": "Solved 100 algorithmic coding problems on AlgoExpert, strengthening data structures and algorithms proficiency."
+  }
+]

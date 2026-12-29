@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" fill="none">
+  <rect width="480" height="480" fill="#111114"/>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#27272a"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="480" fill="url(#dots)"/>
+  <circle cx="240" cy="240" r="168" fill="#18181b" stroke="#27272a" stroke-width="2"/>
+  <circle cx="240" cy="240" r="154" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="6 8"/>
+  <text x="50%" y="48%" text-anchor="middle" dominant-baseline="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="88" font-weight="700" fill="#fafafa" letter-spacing="-2">VK<tspan fill="#38bdf8">.</tspan></text>
+  <text x="50%" y="65%" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#71717a" letter-spacing="2">REPLACE WITH YOUR PHOTO</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#09090b"/>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#18181b" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="960" cy="180" r="240" fill="#38bdf8" fill-opacity="0.06"/>
+  <rect x="72" y="72" width="1056" height="486" rx="24" stroke="#27272a" stroke-width="1.5"/>
+  <text x="128" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#38bdf8" letter-spacing="2">VIVEK KUMAR KUSHWAHA</text>
+  <text x="128" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="60" font-weight="700" fill="#fafafa">Senior Software Engineer</text>
+  <text x="128" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="60" font-weight="700" fill="#a1a1aa">&amp; Tech Content Creator</text>
+  <text x="128" y="432" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" fill="#71717a">Java · Spring Boot · Microservices · Cloud · Agentic AI · Tech Research</text>
+  <rect x="128" y="476" width="196" height="4" rx="2" fill="#38bdf8"/>
+</svg>

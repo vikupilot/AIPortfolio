@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0f1117"/>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e2430" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <circle cx="620" cy="150" r="165" fill="#f59e0b" fill-opacity="0.06"/>
+  <circle cx="615" cy="185" r="78" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="615" cy="185" r="46" fill="#18181b" stroke="#fafafa" stroke-opacity="0.3" stroke-width="2"/>
+  <circle cx="615" cy="185" r="14" fill="#38bdf8"/>
+  <text x="56" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#38bdf8" letter-spacing="2">ROBOTICS</text>
+  <text x="56" y="384" font-family="Inter, sans-serif" font-size="30" font-weight="700" fill="#fafafa">Embodied AI &amp; Systems</text>
+</svg>

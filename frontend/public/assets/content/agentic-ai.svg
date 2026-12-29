@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0f1117"/>
+  <rect x="0" y="0" width="800" height="450" fill="url(#g)"/>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e2430" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <circle cx="620" cy="140" r="170" fill="#38bdf8" fill-opacity="0.08"/>
+  <g stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2">
+    <rect x="460" y="130" width="90" height="54" rx="10" fill="#18181b"/>
+    <rect x="610" y="95" width="110" height="54" rx="10" fill="#18181b"/>
+    <rect x="610" y="210" width="110" height="54" rx="10" fill="#18181b"/>
+    <path d="M550 157 L610 122 M550 157 L610 237 M665 149 L665 210"/>
+  </g>
+  <circle cx="505" cy="157" r="6" fill="#38bdf8"/>
+  <circle cx="665" cy="122" r="6" fill="#34d399"/>
+  <circle cx="665" cy="237" r="6" fill="#818cf8"/>
+  <text x="56" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#38bdf8" letter-spacing="2">AGENTIC AI</text>
+  <text x="56" y="384" font-family="Inter, sans-serif" font-size="30" font-weight="700" fill="#fafafa">Multi-Step Agent Workflows</text>
+</svg>

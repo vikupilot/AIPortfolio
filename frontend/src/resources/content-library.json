@@ -1,0 +1,64 @@
+{
+  "categories": [
+    "All",
+    "Cybersecurity",
+    "Agentic AI",
+    "AI",
+    "AGI",
+    "Robotics",
+    "Research"
+  ],
+  "entries": [
+    {
+      "id": "test-3-openssh-274-issues",
+      "seriesTag": "Test #3",
+      "title": "AI found 274 issues in OpenSSH",
+      "description": "A concise look at AI-assisted security auditing discovering 274 issues in OpenSSH, paired with the official OpenSSH release notes.",
+      "category": "Cybersecurity",
+      "thumbnail": "/assets/content/cybersecurity.svg",
+      "publishedDate": "2026-12-29",
+      "reportUrl": "https://www.openssh.org/releasenotes.html",
+      "videoUrl": "",
+      "reelUrl": "https://www.instagram.com/reel/DhiVGKapUm2/",
+      "stats": {
+        "views": "1,374",
+        "likes": "35"
+      },
+      "tags": ["OpenSSH", "AI Security", "Cybersecurity", "ai.by.viku"]
+    },
+    {
+      "id": "test-2-linux-anacron-backdoor",
+      "seriesTag": "Test #2",
+      "title": "Linux anacron backdoor (CVE-2026-159651)",
+      "description": "Breakdown of CVE-2026-159651 — the supply-chain backdoor discovered in Debian's anacron package affecting Ubuntu 26.10, Kali Linux, and Debian testing/unstable.",
+      "category": "Cybersecurity",
+      "thumbnail": "/assets/content/cybersecurity.svg",
+      "publishedDate": "2026-12-26",
+      "reportUrl": "https://www.cve.org/CVERecord?id=CVE-2026-159651",
+      "videoUrl": "https://www.youtube.com/watch?v=lD5k7fNw4M0",
+      "reelUrl": "https://www.instagram.com/reel/DhaG4DNT6q3/",
+      "stats": {
+        "views": "1,947",
+        "likes": "70"
+      },
+      "tags": ["Linux", "CVE-2026-159651", "Supply Chain", "AiPulse"]
+    },
+    {
+      "id": "test-1-microsoft-hackers-vs-ai-agents",
+      "seriesTag": "Test #1",
+      "title": "Microsoft hackers vs AI agents",
+      "description": "Exploring the showdown between real-world hackers and autonomous AI agents in modern cybersecurity defense and offense.",
+      "category": "Agentic AI",
+      "thumbnail": "/assets/content/agentic-ai.svg",
+      "publishedDate": "2026-12-25",
+      "reportUrl": "",
+      "videoUrl": "https://www.youtube.com/watch?v=rkC4qT1p3y8",
+      "reelUrl": "https://www.instagram.com/reel/DhWNO_azSuB/",
+      "stats": {
+        "views": "1,863",
+        "likes": "68"
+      },
+      "tags": ["Agentic AI", "Cybersecurity", "Microsoft", "AiPulse"]
+    }
+  ]
+}
