@@ -1,65 +1,49 @@
 {
   "categories": [
     "All",
-    "AI",
-    "Agentic AI",
-    "AGI",
     "Cybersecurity",
+    "Agentic AI",
+    "AI",
+    "AGI",
     "Robotics",
     "Research"
   ],
   "entries": [
     {
-      "id": "sample-agentic-workflows",
-      "title": "Agentic AI Workflows for Software Engineering — Architecture Notes",
-      "description": "Sample template entry: Replace with your published reel breakdown and research report exploring multi-step tool-using agents, planning loops, and automated testing.",
-      "category": "Agentic AI",
-      "thumbnail": "/assets/content/agentic-ai.svg",
-      "reelUrl": "https://www.instagram.com/",
-      "videoUrl": "https://www.youtube.com/",
-      "reportUrl": "https://github.com/vikupilot",
-      "publishedDate": "2026-12-20",
-      "tags": ["Agentic AI", "Automation", "Tool Use"],
-      "isSample": true
-    },
-    {
-      "id": "sample-cybersecurity-brief",
-      "title": "Anatomy of a Real-World Security Bug — Research Brief",
-      "description": "Sample template entry: Link your Instagram reel and a Google Doc, Notion page, or GitHub markdown report analyzing a notable CVE or vulnerability pattern.",
+      "id": "openssh-release-notes",
+      "title": "OpenSSH Release Notes & Security Reference",
+      "description": "Official OpenSSH release notes and changelog referenced in the latest Instagram reel.",
       "category": "Cybersecurity",
       "thumbnail": "/assets/content/cybersecurity.svg",
-      "reelUrl": "https://www.instagram.com/",
+      "reelUrl": "https://www.instagram.com/vikupilot/",
       "videoUrl": "",
-      "reportUrl": "https://docs.google.com/",
-      "publishedDate": "2026-12-12",
-      "tags": ["Security", "Bugs", "Research"],
-      "isSample": true
+      "reportUrl": "https://www.openssh.org/releasenotes.html",
+      "publishedDate": "2026-12-30",
+      "tags": ["OpenSSH", "Cybersecurity", "Release Notes"]
     },
     {
-      "id": "sample-agi-paper-digest",
-      "title": "Weekly AI & AGI Research Paper Digest",
-      "description": "Sample template entry: Summarize key findings, benchmarks, and practical takeaways from emerging AI and AGI research papers with direct links to your notes.",
-      "category": "Research",
-      "thumbnail": "/assets/content/research.svg",
-      "reelUrl": "https://www.instagram.com/",
-      "videoUrl": "https://www.youtube.com/",
-      "reportUrl": "https://docs.google.com/",
-      "publishedDate": "2026-12-04",
-      "tags": ["AGI", "Papers", "AI"],
-      "isSample": true
+      "id": "linux-cve-2026-159651",
+      "title": "Linux CVE-2026-159651",
+      "description": "Video breakdown of CVE-2026-159651 — the supply-chain backdoor discovered in Debian's anacron package affecting Ubuntu 26.10, Kali Linux, and Debian testing/unstable.",
+      "category": "Cybersecurity",
+      "thumbnail": "/assets/content/cybersecurity.svg",
+      "reelUrl": "",
+      "videoUrl": "https://www.youtube.com/watch?v=lD5k7fNw4M0",
+      "reportUrl": "https://www.cve.org/CVERecord?id=CVE-2026-159651",
+      "publishedDate": "",
+      "tags": ["Linux", "CVE-2026-159651", "Security", "AiPulse"]
     },
     {
-      "id": "sample-robotics-innovation",
-      "title": "Embodied AI & Robotics Breakthroughs Explained",
-      "description": "Sample template entry: Pair a concise Instagram reel with a structured research report covering robotics demos, control systems, and real-world engineering tradeoffs.",
-      "category": "Robotics",
-      "thumbnail": "/assets/content/robotics.svg",
-      "reelUrl": "https://www.instagram.com/",
-      "videoUrl": "",
-      "reportUrl": "https://github.com/vikupilot",
-      "publishedDate": "2026-11-26",
-      "tags": ["Robotics", "Embodied AI", "Hardware"],
-      "isSample": true
+      "id": "agent-vs-hacker",
+      "title": "Agent vs Hacker",
+      "description": "Video exploration of AI agents and adversarial hacking dynamics — published on AiPulse.",
+      "category": "Agentic AI",
+      "thumbnail": "/assets/content/agentic-ai.svg",
+      "reelUrl": "",
+      "videoUrl": "https://www.youtube.com/watch?v=rkC4qT1p3y8",
+      "reportUrl": "",
+      "publishedDate": "",
+      "tags": ["Agentic AI", "Cybersecurity", "AiPulse"]
     }
   ]
 }

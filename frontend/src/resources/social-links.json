@@ -21,25 +21,33 @@
   },
   {
     "id": "youtube",
-    "platform": "YouTube",
+    "platform": "YouTube · AiPulse",
     "icon": "youtube",
-    "handle": "@your-youtube-handle",
-    "url": "https://www.youtube.com/",
-    "description": "Long-form deep dives on AI, Agentic AI, system design, and engineering research.",
+    "handle": "@AiPulse-v",
+    "url": "https://www.youtube.com/@AiPulse-v",
+    "description": "Videos on AI, Agentic AI, Linux security, CVEs, and emerging tech research.",
     "showInHero": true,
-    "showInCreatorSection": true,
-    "isPlaceholder": true
+    "showInCreatorSection": true
   },
   {
     "id": "instagram",
     "platform": "Instagram",
     "icon": "instagram",
-    "handle": "@your-instagram-handle",
-    "url": "https://www.instagram.com/",
+    "handle": "@vikupilot",
+    "url": "https://www.instagram.com/vikupilot/",
     "description": "Short-form reels covering AI breakthroughs, cybersecurity bugs, robotics, and AGI.",
     "showInHero": true,
-    "showInCreatorSection": true,
-    "isPlaceholder": true
+    "showInCreatorSection": true
+  },
+  {
+    "id": "linktree",
+    "platform": "Linktree",
+    "icon": "globe",
+    "handle": "linktr.ee/vikupilot",
+    "url": "https://linktr.ee/vikupilot",
+    "description": "Quick hub of latest reels, videos, and featured reference links.",
+    "showInHero": false,
+    "showInCreatorSection": true
   },
   {
     "id": "leetcode",
