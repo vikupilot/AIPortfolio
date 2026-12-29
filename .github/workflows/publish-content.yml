@@ -1,0 +1,177 @@
+name: Publish Daily Content
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Post title (required)"
+        required: true
+        type: string
+      category:
+        description: "Category"
+        required: true
+        type: choice
+        default: "Cybersecurity"
+        options:
+          - Cybersecurity
+          - Agentic AI
+          - AI
+          - AGI
+          - Robotics
+          - Research
+      series_tag:
+        description: "Optional series label (e.g. Test #4)"
+        required: false
+        type: string
+        default: ""
+      published_date:
+        description: "Posted date YYYY-MM-DD (blank = today IST)"
+        required: false
+        type: string
+        default: ""
+      description:
+        description: "Short summary (1-2 sentences)"
+        required: false
+        type: string
+        default: ""
+      report_url:
+        description: "Report / Blog / Paper URL (optional)"
+        required: false
+        type: string
+        default: ""
+      video_url:
+        description: "YouTube Video or Shorts URL (optional)"
+        required: false
+        type: string
+        default: ""
+      reel_url:
+        description: "Instagram Reel URL (optional)"
+        required: false
+        type: string
+        default: ""
+      tags:
+        description: "Comma-separated tags (e.g. OpenSSH, AI, Security)"
+        required: false
+        type: string
+        default: ""
+      thumbnail:
+        description: "Optional thumbnail path or URL (blank = auto by category)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Add entry to content-library.json
+        env:
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_CATEGORY: ${{ inputs.category }}
+          INPUT_SERIES: ${{ inputs.series_tag }}
+          INPUT_DATE: ${{ inputs.published_date }}
+          INPUT_DESC: ${{ inputs.description }}
+          INPUT_REPORT: ${{ inputs.report_url }}
+          INPUT_VIDEO: ${{ inputs.video_url }}
+          INPUT_REEL: ${{ inputs.reel_url }}
+          INPUT_TAGS: ${{ inputs.tags }}
+          INPUT_THUMB: ${{ inputs.thumbnail }}
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          file_path = Path("frontend/src/resources/content-library.json")
+          data = json.loads(file_path.read_text(encoding="utf-8"))
+
+          title = os.environ["INPUT_TITLE"].strip()
+          category = os.environ["INPUT_CATEGORY"].strip() or "AI"
+          series_tag = os.environ["INPUT_SERIES"].strip()
+          desc = os.environ["INPUT_DESC"].strip()
+          report_url = os.environ["INPUT_REPORT"].strip()
+          video_url = os.environ["INPUT_VIDEO"].strip()
+          reel_url = os.environ["INPUT_REEL"].strip()
+          raw_date = os.environ["INPUT_DATE"].strip()
+          raw_tags = os.environ["INPUT_TAGS"].strip()
+          raw_thumb = os.environ["INPUT_THUMB"].strip()
+
+          if raw_date:
+              datetime.date.fromisoformat(raw_date)
+              pub_date = raw_date
+          else:
+              ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+              pub_date = datetime.datetime.now(ist).date().isoformat()
+
+          thumb_map = {
+              "Cybersecurity": "/assets/content/cybersecurity.svg",
+              "Agentic AI": "/assets/content/agentic-ai.svg",
+              "Robotics": "/assets/content/robotics.svg",
+              "Research": "/assets/content/research.svg",
+              "AI": "/assets/content/agentic-ai.svg",
+              "AGI": "/assets/content/research.svg",
+          }
+          thumbnail = raw_thumb or thumb_map.get(category, "/assets/content/agentic-ai.svg")
+
+          tags = [t.strip() for t in raw_tags.split(",") if t.strip()]
+          if not tags:
+              tags = [category, "ai.by.viku"]
+
+          slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
+          entry_id = f"{pub_date}-{slug}" if slug else pub_date
+
+          existing_ids = {e.get("id") for e in data.get("entries", [])}
+          if entry_id in existing_ids:
+              suffix = 2
+              while f"{entry_id}-{suffix}" in existing_ids:
+                  suffix += 1
+              entry_id = f"{entry_id}-{suffix}"
+
+          entry = {
+              "id": entry_id,
+              "seriesTag": series_tag,
+              "title": title,
+              "description": desc,
+              "category": category,
+              "thumbnail": thumbnail,
+              "publishedDate": pub_date,
+              "reportUrl": report_url,
+              "videoUrl": video_url,
+              "reelUrl": reel_url,
+              "tags": tags,
+          }
+
+          entries = data.get("entries", [])
+          entries.insert(0, entry)
+          entries.sort(key=lambda x: x.get("publishedDate") or "", reverse=True)
+          data["entries"] = entries
+
+          categories = data.get("categories", ["All"])
+          if category not in categories:
+              categories.append(category)
+              data["categories"] = categories
+
+          file_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print(f"Added entry: {entry_id} ({pub_date})")
+          PY
+
+      - name: Commit and push updated content
+        env:
+          INPUT_TITLE: ${{ inputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/src/resources/content-library.json
+          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git commit -m "content: publish ${INPUT_TITLE}"
+          git push origin "${GITHUB_REF_NAME}"
