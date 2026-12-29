@@ -1,0 +1,98 @@
+{
+  "eyebrow": "Technical Expertise",
+  "title": "Skills & Engineering Stack",
+  "subtitle": "Production-tested technologies, architectures, and tools organized by domain — focused on practical depth rather than arbitrary percentages.",
+  "categories": [
+    {
+      "id": "languages",
+      "name": "Programming Languages",
+      "icon": "code",
+      "items": ["Java", "JavaScript", "SQL"]
+    },
+    {
+      "id": "backend",
+      "name": "Backend Development",
+      "icon": "server",
+      "items": [
+        "Spring Boot",
+        "Spring",
+        "Spring Security",
+        "REST APIs",
+        "Hibernate",
+        "JPA",
+        "Apache Camel"
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend Development",
+      "icon": "layout",
+      "items": ["React", "Redux", "HTML5", "CSS3", "Vite"]
+    },
+    {
+      "id": "architecture",
+      "name": "Microservices & Architecture",
+      "icon": "network",
+      "items": [
+        "Microservices",
+        "Distributed Systems",
+        "System Design (HLD/LLD)",
+        "Design Patterns",
+        "Concurrency",
+        "Performance Optimization",
+        "Data Structures & Algorithms",
+        "Kafka",
+        "IBM MQ"
+      ]
+    },
+    {
+      "id": "cloud-devops",
+      "name": "Cloud & DevOps",
+      "icon": "cloud",
+      "items": [
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "GitHub Actions",
+        "Jenkins",
+        "PCF"
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "icon": "database",
+      "items": ["MySQL", "MongoDB", "Oracle", "Redis"]
+    },
+    {
+      "id": "ai-agentic",
+      "name": "AI & Agentic AI",
+      "icon": "sparkles",
+      "items": [
+        "Agentic Workflows",
+        "AI-Powered Integration Testing",
+        "Automated Cucumber Test Generation"
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Developer Tools",
+      "icon": "wrench",
+      "items": [
+        "Git",
+        "JUnit 5",
+        "Mockito",
+        "JMeter",
+        "Postman",
+        "Datadog",
+        "Splunk",
+        "Grafana",
+        "Prometheus",
+        "Maven",
+        "Gradle",
+        "Liquibase",
+        "Flyway"
+      ]
+    }
+  ]
+}

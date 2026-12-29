@@ -1,0 +1,55 @@
+[
+  {
+    "id": "linkedin",
+    "platform": "LinkedIn",
+    "icon": "linkedin",
+    "handle": "in/vikupilot",
+    "url": "https://www.linkedin.com/in/vikupilot",
+    "description": "Engineering career updates, system design thoughts, and professional networking.",
+    "showInHero": true,
+    "showInCreatorSection": true
+  },
+  {
+    "id": "github",
+    "platform": "GitHub",
+    "icon": "github",
+    "handle": "@vikupilot",
+    "url": "https://github.com/vikupilot",
+    "description": "Open-source experiments, code repositories, and technical prototypes.",
+    "showInHero": true,
+    "showInCreatorSection": true
+  },
+  {
+    "id": "youtube",
+    "platform": "YouTube",
+    "icon": "youtube",
+    "handle": "@your-youtube-handle",
+    "url": "https://www.youtube.com/",
+    "description": "Long-form deep dives on AI, Agentic AI, system design, and engineering research.",
+    "showInHero": true,
+    "showInCreatorSection": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "instagram",
+    "platform": "Instagram",
+    "icon": "instagram",
+    "handle": "@your-instagram-handle",
+    "url": "https://www.instagram.com/",
+    "description": "Short-form reels covering AI breakthroughs, cybersecurity bugs, robotics, and AGI.",
+    "showInHero": true,
+    "showInCreatorSection": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "leetcode",
+    "platform": "LeetCode",
+    "icon": "code",
+    "handle": "LeetCode Profile",
+    "url": "https://leetcode.com/",
+    "description": "Data structures, algorithms, and competitive problem-solving practice.",
+    "showInHero": false,
+    "showInCreatorSection": true,
+    "isPlaceholder": true
+  }
+]

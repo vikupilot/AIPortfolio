@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0f1117"/>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e2430" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <circle cx="620" cy="150" r="165" fill="#34d399" fill-opacity="0.07"/>
+  <path d="M620 90 L700 124 V196 C700 248 666 284 620 302 C574 284 540 248 540 196 V124 L620 90 Z" fill="#18181b" stroke="#34d399" stroke-opacity="0.6" stroke-width="2.5"/>
+  <path d="M594 196 L614 216 L650 176" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="56" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#34d399" letter-spacing="2">CYBERSECURITY</text>
+  <text x="56" y="384" font-family="Inter, sans-serif" font-size="30" font-weight="700" fill="#fafafa">Vulnerability &amp; Bug Analysis</text>
+</svg>

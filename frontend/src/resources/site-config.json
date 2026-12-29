@@ -1,0 +1,75 @@
+{
+  "brand": {
+    "name": "Vivek Kumar Kushwaha",
+    "shortName": "VK",
+    "logoAccent": ".",
+    "tagline": "Senior Software Engineer & Tech Content Creator"
+  },
+  "seo": {
+    "title": "Vivek Kumar Kushwaha | Senior Software Engineer & Tech Content Creator",
+    "description": "Portfolio of Vivek Kumar Kushwaha — Senior Software Engineer with 7+ years in Java, Spring Boot, Microservices, Cloud & Agentic AI, and Tech Content Creator covering AI, AGI, Cybersecurity, Robotics, and Research.",
+    "keywords": [
+      "Vivek Kumar Kushwaha",
+      "Senior Software Engineer",
+      "Java",
+      "Spring Boot",
+      "Microservices",
+      "System Design",
+      "Agentic AI",
+      "Tech Content Creator",
+      "Distributed Systems",
+      "Azure",
+      "Kubernetes",
+      "React"
+    ],
+    "author": "Vivek Kumar Kushwaha",
+    "siteUrl": "https://vikupilot.github.io/AIPortfolio",
+    "ogImage": "/assets/og-preview.svg",
+    "twitterHandle": "@vikupilot",
+    "locale": "en_US"
+  },
+  "navigation": [
+    { "id": "home", "label": "Home" },
+    { "id": "about", "label": "About" },
+    { "id": "experience", "label": "Experience" },
+    { "id": "skills", "label": "Skills" },
+    { "id": "projects", "label": "Projects" },
+    { "id": "content", "label": "Content" },
+    { "id": "creator", "label": "Connect" }
+  ],
+  "sections": {
+    "hero": true,
+    "about": true,
+    "experience": true,
+    "skills": true,
+    "projects": true,
+    "achievements": true,
+    "certifications": true,
+    "education": true,
+    "creator": true,
+    "contentLibrary": true,
+    "contact": true
+  },
+  "heroActions": {
+    "primary": { "label": "Explore My Work", "target": "#projects" },
+    "resume": { "label": "View Resume" },
+    "secondary": { "label": "Connect With Me", "target": "#creator" }
+  },
+  "contentLibrary": {
+    "eyebrow": "Knowledge Base",
+    "title": "Latest Content / Reels & Research",
+    "subtitle": "Short-form reels, deep-dive breakdowns, and detailed research reports exploring AI, Agentic AI, AGI, cybersecurity, robotics, and emerging engineering innovations.",
+    "emptyMessage": "No entries published in this category yet.",
+    "defaultReportLabel": "View Report",
+    "defaultReelLabel": "Watch Reel",
+    "defaultVideoLabel": "Watch Video",
+    "showSampleBanner": true,
+    "sampleBannerText": "Sample entries below demonstrate the JSON-driven library format. Replace them in frontend/src/resources/content-library.json with your published links."
+  },
+  "footer": {
+    "bio": "Building scalable distributed systems by day and breaking down AI, Agentic AI, cybersecurity, robotics, and emerging tech research for curious engineers.",
+    "copyrightHolder": "Vivek Kumar Kushwaha",
+    "lastUpdated": "December 2026",
+    "note": "JSON-driven static portfolio — zero backend or database required."
+  }
+}

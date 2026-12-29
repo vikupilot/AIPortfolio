@@ -1,0 +1,26 @@
+[
+  {
+    "id": "btech-it",
+    "degree": "Bachelor of Technology (Information Technology)",
+    "institution": "Techno India Salt Lake, Kolkata",
+    "board": "MAKAUT, West Bengal",
+    "year": "2019",
+    "score": "CGPA: 7.62 / 10"
+  },
+  {
+    "id": "class-12",
+    "degree": "Class XII (Senior Secondary)",
+    "institution": "M.S. College, Siwan, Bihar",
+    "board": "BSEB",
+    "year": "2014",
+    "score": "64%"
+  },
+  {
+    "id": "class-10",
+    "degree": "Class X (Secondary)",
+    "institution": "H.R. High School, Siwan, Bihar",
+    "board": "BSEB",
+    "year": "2012",
+    "score": "71%"
+  }
+]
