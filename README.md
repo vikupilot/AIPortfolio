@@ -120,8 +120,24 @@ All external links automatically open in a new tab with `rel="noopener noreferre
 
 ---
 
-## 6. Publish a New Reel, Video, or Research Report
+## 6. Daily Publishing Workflow (Live in ~30 Seconds)
 
+You can publish daily YouTube, Instagram Reel, and Report links **from your phone or laptop** without editing code or running a database:
+
+### Option A — One-Form GitHub Action (Recommended, works from your phone!)
+1. Open your GitHub repository → **Actions** tab → **Publish Daily Content**.
+2. Click **Run workflow** and select your live branch (`main` or `dev`).
+3. Fill in the fields (`title`, `category`, optional `series_tag`, `published_date`, `report_url`, `video_url`, `reel_url`, `tags`). Leaving `published_date` blank uses today's IST date.
+4. Click **Run workflow**. GitHub automatically updates `frontend/src/resources/content-library.json`, commits, and pushes — triggering your static host (Vercel / Netlify) to redeploy live in ~30–60 seconds.
+
+### Option B — Local 1-Command CLI Helper
+```bash
+cd frontend
+node scripts/add-content.mjs
+```
+Then commit and push.
+
+### Option C — Manual JSON Edit
 Open `frontend/src/resources/content-library.json` and add a new object inside `"entries"`.
 Entries are **automatically sorted newest-first** by `publishedDate` (`YYYY-MM-DD`), and any new `category` you introduce automatically appears as a filter tab.
 
@@ -129,22 +145,22 @@ Example entry:
 
 ```json
 {
-  "id": "mcp-security-deep-dive-2026",
+  "id": "2026-12-30-mcp-security-deep-dive",
+  "seriesTag": "Test #4",
   "title": "Securing Agentic AI Tool Calls in Production",
   "description": "A breakdown of prompt injection, over-privileged tool access, and sandboxing patterns for real-world agent workflows.",
   "category": "Cybersecurity",
   "thumbnail": "/assets/content/cybersecurity.svg",
-  "reelUrl": "https://www.instagram.com/reel/YOUR_REEL_ID/",
-  "videoUrl": "https://www.youtube.com/watch?v=YOUR_VIDEO_ID",
-  "reportUrl": "https://docs.google.com/document/d/YOUR_DOC_ID/view",
   "publishedDate": "2026-12-30",
+  "reportUrl": "https://docs.google.com/document/d/YOUR_DOC_ID/view",
+  "videoUrl": "https://www.youtube.com/shorts/YOUR_VIDEO_ID",
+  "reelUrl": "https://www.instagram.com/reel/YOUR_REEL_ID/",
   "tags": ["Cybersecurity", "Agentic AI", "LLM Security"]
 }
 ```
 
-- **Optional links:** Leave `reelUrl`, `videoUrl`, or `reportUrl` as `""` to hide that button cleanly.
-- **Supported report hosts:** Google Docs, GitHub READMEs/PDFs, Notion public pages, or any `https://` URL.
-- **Removing the sample banner:** Once you replace the template entries (or remove `"isSample": true`), the sample notice banner and `Sample` badges disappear automatically.
+- **Consistent 3-button layout:** Every card always displays `Report`, `YouTube`, and `Reel`. If a link is empty (`""`), that slot shows a subtle `Soon` state until you add it.
+- **Supported report hosts:** Official blogs, CVE records, Google Docs, GitHub READMEs/PDFs, Notion public pages, or any `https://` URL.
 
 ---
 
