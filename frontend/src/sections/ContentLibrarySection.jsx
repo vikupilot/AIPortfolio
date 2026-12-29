@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Calendar, Eye, FileText, Heart, Play } from 'lucide-react';
+import { Calendar, Eye, FileText, Heart } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import SmartImage from '../components/SmartImage';
 import SocialIcon from '../components/SocialIcon';
@@ -224,7 +224,7 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
                           className="btn-outline !px-2 !py-2 !text-xs !gap-1.5"
                           title="Watch Instagram Reel"
                         >
-                          <Play size={13} className="text-pink-600 dark:text-pink-400" aria-hidden="true" />
+                          <SocialIcon name="instagram" className="w-3.5 h-3.5 text-pink-600 dark:text-pink-400" />
                           <span>{reelLabel}</span>
                         </a>
                       ) : (
@@ -233,7 +233,7 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
                           title="Instagram reel coming soon"
                           aria-disabled="true"
                         >
-                          <Play size={13} aria-hidden="true" />
+                          <SocialIcon name="instagram" className="w-3.5 h-3.5 opacity-50" />
                           <span>{unavailableLabel}</span>
                         </span>
                       )}
