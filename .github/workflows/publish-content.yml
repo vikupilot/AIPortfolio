@@ -20,6 +20,7 @@ on:
           - AGI
           - Robotics
           - Research
+          - Space
       series_tag:
         description: "Series label e.g. Ep. 04 (optional)"
         required: false
@@ -137,6 +138,7 @@ jobs:
               "Agentic AI": "/assets/content/agentic-ai.svg",
               "Robotics": "/assets/content/robotics.svg",
               "Research": "/assets/content/research.svg",
+              "Space": "/assets/content/space.svg",
               "AI": "/assets/content/agentic-ai.svg",
               "AGI": "/assets/content/research.svg",
           }

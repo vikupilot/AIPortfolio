@@ -21,6 +21,7 @@ const THUMB_BY_CATEGORY = {
   AGI: '/assets/content/research.svg',
   Robotics: '/assets/content/robotics.svg',
   Research: '/assets/content/research.svg',
+  Space: '/assets/content/space.svg',
 };
 
 function todayIST() {
