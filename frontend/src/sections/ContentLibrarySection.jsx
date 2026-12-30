@@ -245,7 +245,7 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
                             className="btn-outline !px-2 !py-2 !text-xs !gap-1.5"
                             title="Watch on YouTube"
                           >
-                            <SocialIcon name="youtube" className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
+                            <SocialIcon name="youtube" className="w-4 h-4" />
                             <span>{videoLabel}</span>
                           </a>
                         ) : (
@@ -254,7 +254,7 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
                             title="YouTube video coming soon"
                             aria-disabled="true"
                           >
-                            <SocialIcon name="youtube" className="w-3.5 h-3.5 opacity-50" />
+                            <SocialIcon name="youtube" monochrome className="w-3.5 h-3.5 opacity-50" />
                             <span>{unavailableLabel}</span>
                           </span>
                         )}
@@ -265,7 +265,7 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
                             className="btn-outline !px-2 !py-2 !text-xs !gap-1.5"
                             title="Watch Instagram Reel"
                           >
-                            <SocialIcon name="instagram" className="w-3.5 h-3.5 text-pink-600 dark:text-pink-400" />
+                            <SocialIcon name="instagram" className="w-3.5 h-3.5" />
                             <span>{reelLabel}</span>
                           </a>
                         ) : (
@@ -274,7 +274,7 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
                             title="Instagram reel coming soon"
                             aria-disabled="true"
                           >
-                            <SocialIcon name="instagram" className="w-3.5 h-3.5 opacity-50" />
+                            <SocialIcon name="instagram" monochrome className="w-3.5 h-3.5 opacity-50" />
                             <span>{unavailableLabel}</span>
                           </span>
                         )}

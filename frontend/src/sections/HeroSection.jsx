@@ -119,7 +119,7 @@ const HeroSection = ({
                     aria-label="Download Resume PDF"
                   >
                     <Download size={15} aria-hidden="true" />
-                    <span>Download</span>
+                    <span>Download Resume</span>
                   </a>
                 </>
               ) : (

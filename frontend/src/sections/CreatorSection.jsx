@@ -43,7 +43,7 @@ const CreatorSection = ({
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-center text-stone-700 group-hover:text-indigo-600 group-hover:border-indigo-300 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:group-hover:text-indigo-400 dark:group-hover:border-indigo-400/40 transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-center group-hover:border-indigo-300 dark:bg-slate-800/80 dark:border-slate-700 dark:group-hover:border-indigo-400/40 transition-colors">
                       <SocialIcon name={social.icon || social.platform} className="w-5 h-5" />
                     </div>
                     <div className="flex items-center gap-2">

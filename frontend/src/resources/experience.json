@@ -2,7 +2,7 @@
   {
     "id": "ferguson-gcc",
     "company": "Ferguson GCC",
-    "logo": "",
+    "logo": "/assets/companies/ferguson.svg",
     "monogram": "FG",
     "role": "Senior Software Engineer",
     "duration": "05/2025 – Present",
@@ -34,7 +34,7 @@
   {
     "id": "allstate",
     "company": "Allstate Solutions Private Limited",
-    "logo": "",
+    "logo": "/assets/companies/allstate.svg",
     "monogram": "AS",
     "role": "Software Engineer II",
     "duration": "09/2021 – 05/2025",
@@ -68,7 +68,7 @@
   {
     "id": "tcs",
     "company": "Tata Consultancy Services",
-    "logo": "",
+    "logo": "/assets/companies/tcs.svg",
     "monogram": "TCS",
     "role": "Software Engineer",
     "duration": "08/2019 – 09/2021",
@@ -100,7 +100,7 @@
   {
     "id": "xelpmoc",
     "company": "Xelpmoc Design and Tech",
-    "logo": "",
+    "logo": "/assets/companies/xelpmoc.svg",
     "monogram": "XD",
     "role": "Intern",
     "duration": "01/2019 – 05/2019",

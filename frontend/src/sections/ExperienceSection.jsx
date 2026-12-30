@@ -46,12 +46,12 @@ const ExperienceSection = ({ experience }) => {
                 key={item.id || `${item.company}-${item.duration}`}
                 className="relative md:pl-16"
               >
-                <div className="hidden md:flex absolute left-0 top-6 w-12 h-12 rounded-xl overflow-hidden z-10">
+                <div className="hidden md:flex absolute left-0 top-6 w-12 h-12 rounded-xl overflow-hidden z-10 shadow-sm">
                   <SmartImage
                     src={item.logo}
                     alt={`${item.company} logo`}
                     fallbackText={item.monogram || item.company?.slice(0, 2).toUpperCase()}
-                    className="w-full h-full object-contain p-1.5"
+                    className="w-full h-full object-cover"
                     fallbackClassName="w-full h-full text-xs rounded-xl text-indigo-600 dark:text-indigo-400"
                   />
                 </div>
@@ -60,12 +60,12 @@ const ExperienceSection = ({ experience }) => {
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-3">
-                        <div className="md:hidden w-9 h-9 rounded-lg overflow-hidden shrink-0">
+                        <div className="md:hidden w-9 h-9 rounded-lg overflow-hidden shrink-0 shadow-sm">
                           <SmartImage
                             src={item.logo}
                             alt={`${item.company} logo`}
                             fallbackText={item.monogram || item.company?.slice(0, 2).toUpperCase()}
-                            className="w-full h-full object-contain"
+                            className="w-full h-full object-cover"
                             fallbackClassName="w-full h-full text-[11px] rounded-lg text-indigo-600 dark:text-indigo-400"
                           />
                         </div>

@@ -5,7 +5,12 @@ import { getExternalLinkProps, isSafeUrl } from '../utils/urls';
 
 const Footer = ({ brand, footer, activeView, onViewChange, views, socialLinks }) => {
   const year = new Date().getFullYear();
-  const visibleSocials = socialLinks.filter((link) => isSafeUrl(link.url));
+
+  // Deduplicate cleanly by icon type so footer shows crisp buttons for Instagram, LinkedIn, YouTube, GitHub
+  const FOOTER_ORDER = ['instagram', 'linkedin', 'youtube', 'github'];
+  const footerSocials = FOOTER_ORDER.map((key) =>
+    socialLinks.find((link) => (link.icon || link.platform || '').toLowerCase() === key && isSafeUrl(link.url))
+  ).filter(Boolean);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -69,21 +74,21 @@ const Footer = ({ brand, footer, activeView, onViewChange, views, socialLinks })
               </ul>
             </div>
 
-            {visibleSocials.length > 0 && (
+            {footerSocials.length > 0 && (
               <div>
                 <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-stone-500 dark:text-slate-500 mb-3">
-                  Profiles
+                  Connect
                 </h4>
                 <div className="flex flex-wrap gap-2">
-                  {visibleSocials.map((link) => (
+                  {footerSocials.map((link) => (
                     <a
                       key={link.id || link.platform}
                       {...getExternalLinkProps(link.url)}
-                      className="p-2 rounded-xl bg-stone-50 border border-stone-200 text-stone-600 hover:text-indigo-600 hover:border-indigo-300 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-400 dark:hover:text-indigo-400 dark:hover:border-slate-700 transition-colors"
+                      className="p-2.5 rounded-xl bg-stone-50 border border-stone-200 hover:border-indigo-400 hover:-translate-y-0.5 dark:bg-slate-900 dark:border-slate-800 dark:hover:border-indigo-400/60 transition-all"
                       aria-label={link.platform}
-                      title={link.platform}
+                      title={`${link.platform}${link.handle ? ` (${link.handle})` : ''}`}
                     >
-                      <SocialIcon name={link.icon || link.platform} className="w-4 h-4" />
+                      <SocialIcon name={link.icon || link.platform} className="w-5 h-5" />
                     </a>
                   ))}
                 </div>
@@ -100,15 +105,31 @@ const Footer = ({ brand, footer, activeView, onViewChange, views, socialLinks })
             {footer.lastUpdated && <span>Updated {footer.lastUpdated}</span>}
           </div>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 text-stone-600 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-800 dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-white transition-colors"
-            aria-label="Scroll back to top"
-          >
-            <ArrowUp size={13} aria-hidden="true" />
-            <span>Back to top</span>
-          </button>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5">
+              {footerSocials.map((link) => (
+                <a
+                  key={`bar-${link.id || link.platform}`}
+                  {...getExternalLinkProps(link.url)}
+                  className="p-1.5 rounded-lg border border-stone-200 bg-stone-50 hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-400/60 transition-colors"
+                  aria-label={link.platform}
+                  title={link.platform}
+                >
+                  <SocialIcon name={link.icon || link.platform} className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 text-stone-600 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-800 dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-white transition-colors"
+              aria-label="Scroll back to top"
+            >
+              <ArrowUp size={13} aria-hidden="true" />
+              <span>Back to top</span>
+            </button>
+          </div>
         </div>
       </div>
     </footer>
