@@ -10,7 +10,7 @@ const SectionHeader = ({ eyebrow, title, subtitle, align = 'left' }) => {
           {eyebrow}
         </p>
       )}
-      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-slate-50 leading-tight">
+      <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-zinc-900 dark:text-slate-50 leading-tight">
         {title}
       </h2>
       {subtitle && (

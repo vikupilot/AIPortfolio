@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Calendar, Eye, FileText, Heart } from 'lucide-react';
+import { Calendar, Eye, FileText } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import ContentCalendar from '../components/ContentCalendar';
 import SmartImage from '../components/SmartImage';
@@ -189,20 +189,10 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
                           </time>
                         )}
 
-                        {(item.stats?.views || item.stats?.likes) && (
-                          <div className="flex items-center gap-3 text-xs font-mono text-stone-500 dark:text-slate-400">
-                            {item.stats?.views && (
-                              <span className="inline-flex items-center gap-1" title="Instagram views">
-                                <Eye size={12} aria-hidden="true" />
-                                {item.stats.views}
-                              </span>
-                            )}
-                            {item.stats?.likes && (
-                              <span className="inline-flex items-center gap-1" title="Instagram likes">
-                                <Heart size={12} aria-hidden="true" />
-                                {item.stats.likes}
-                              </span>
-                            )}
+                        {item.stats?.views && (
+                          <div className="flex items-center gap-1 text-xs font-mono text-stone-500 dark:text-slate-400" title="Views">
+                            <Eye size={12} aria-hidden="true" />
+                            <span>{item.stats.views}</span>
                           </div>
                         )}
                       </div>

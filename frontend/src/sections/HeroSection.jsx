@@ -1,14 +1,7 @@
-import React, { useMemo } from 'react';
-import { ArrowRight, Briefcase, Download, FileText, Mail, MapPin, Sparkles } from 'lucide-react';
+import React from 'react';
+import { ArrowDown, ArrowRight, Briefcase, Download, FileText, Mail, MapPin, Sparkles } from 'lucide-react';
 import SocialIcon from '../components/SocialIcon';
-import SmartImage from '../components/SmartImage';
 import { getExternalLinkProps, isSafeUrl, resolveAssetPath } from '../utils/urls';
-
-const parseStat = (val) => {
-  if (!val) return 0;
-  const num = Number(String(val).replace(/[^0-9]/g, ''));
-  return Number.isNaN(num) ? 0 : num;
-};
 
 const HeroSection = ({
   profile,
@@ -17,7 +10,6 @@ const HeroSection = ({
   activeView,
   viewConfig,
   onSwitchView,
-  contentEntries = [],
 }) => {
   const isContentView = activeView === 'content';
 
@@ -25,228 +17,168 @@ const HeroSection = ({
     (link) => link.showInHero !== false && isSafeUrl(link.url)
   );
 
-  const creatorMetrics = useMemo(() => {
-    const totalPosts = contentEntries.length;
-    const totalViews = contentEntries.reduce((sum, item) => sum + parseStat(item.stats?.views), 0);
-    const totalLikes = contentEntries.reduce((sum, item) => sum + parseStat(item.stats?.likes), 0);
-    return {
-      totalPosts,
-      totalViews: totalViews > 0 ? totalViews.toLocaleString('en-US') : '',
-      totalLikes: totalLikes > 0 ? totalLikes.toLocaleString('en-US') : '',
-    };
-  }, [contentEntries]);
-
-  const initials = (profile.name || 'VK')
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join('');
-
   const resumeHref = resolveAssetPath(profile.resumeUrl);
   const canOpenResume = Boolean(profile.resumeAvailable && isSafeUrl(resumeHref));
 
   const scrollToTarget = (selector) => {
     const id = (selector || '').replace(/^#/, '');
     if (!id) return;
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <section
       id="home"
-      className="relative pt-36 pb-16 sm:pt-40 sm:pb-20 scroll-mt-28 border-b border-stone-200/80 dark:border-slate-800/80"
+      className="relative min-h-[calc(100svh-6.75rem)] mt-[6.75rem] flex flex-col justify-center py-14 sm:py-20 scroll-mt-28 border-b border-stone-200/80 dark:border-slate-800/80"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Intro Copy */}
-          <div className="lg:col-span-7 space-y-5">
-            {/* Friendly mode indicator pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-xs font-medium text-indigo-700 dark:bg-indigo-500/10 dark:border-indigo-400/25 dark:text-indigo-300">
-              {isContentView ? (
-                <Sparkles size={13} aria-hidden="true" />
-              ) : (
-                <Briefcase size={13} aria-hidden="true" />
-              )}
-              <span>
-                {viewConfig?.eyebrow ||
-                  (isContentView ? 'Tech Content Creator' : 'Senior Software Engineer')}
-              </span>
-            </div>
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        {/* Role pill */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-xs font-medium text-indigo-700 dark:bg-indigo-500/10 dark:border-indigo-400/25 dark:text-indigo-300 mb-6">
+          {isContentView ? (
+            <Sparkles size={13} aria-hidden="true" />
+          ) : (
+            <Briefcase size={13} aria-hidden="true" />
+          )}
+          <span>
+            {viewConfig?.eyebrow ||
+              (isContentView ? 'Tech Content Creator' : 'Senior Software Engineer')}
+          </span>
+        </div>
 
-            <div className="space-y-3">
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-zinc-900 dark:text-slate-50 leading-[1.08]">
-                {profile.name}
-              </h1>
-              <p className="text-xl sm:text-2xl font-semibold text-stone-700 dark:text-slate-300 leading-snug max-w-2xl">
-                {viewConfig?.headline || profile.headline}
-              </p>
-            </div>
+        {/* Expressive display name & headline */}
+        <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.03em] text-zinc-900 dark:text-slate-50 leading-[1.04]">
+          {profile.name}
+        </h1>
 
-            <p className="text-base text-stone-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-              {viewConfig?.description || profile.shortIntro}
-            </p>
+        <p className="mt-5 font-display text-xl sm:text-2xl lg:text-[1.75rem] font-medium tracking-[-0.015em] text-indigo-600 dark:text-indigo-400 max-w-2xl mx-auto leading-snug">
+          {viewConfig?.headline || profile.headline}
+        </p>
 
-            {/* Quick metadata line */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-stone-500 dark:text-slate-400">
-              {profile.location && (
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin size={15} className="text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-                  {profile.location}
-                </span>
-              )}
-              {!isContentView && profile.experienceBadge && (
-                <span className="font-mono text-xs px-2.5 py-0.5 rounded-md bg-stone-100 border border-stone-200 text-stone-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300">
-                  {profile.experienceBadge}
-                </span>
-              )}
-            </div>
+        {/* Clear, intuitive description */}
+        <p className="mt-5 text-base sm:text-lg text-stone-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+          {viewConfig?.description || profile.shortIntro}
+        </p>
 
-            {/* Primary Actions — prominently includes the View Switcher Button */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              {isContentView ? (
+        {/* Important links directly below description */}
+        {heroSocials.length > 0 && (
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+            {heroSocials.map((link) => (
+              <a
+                key={link.id || link.platform}
+                {...getExternalLinkProps(link.url)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone-200 bg-white text-xs sm:text-sm font-medium text-stone-700 shadow-sm shadow-stone-900/[0.02] hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-indigo-400/60 dark:hover:text-indigo-300 transition-colors"
+                aria-label={`${link.platform} profile`}
+              >
+                <SocialIcon name={link.icon || link.platform} className="w-4 h-4" />
+                <span>{link.handle || link.platform}</span>
+              </a>
+            ))}
+          </div>
+        )}
+
+        {/* Primary Action Buttons */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          {isContentView ? (
+            <>
+              <button
+                type="button"
+                onClick={() => scrollToTarget('#calendar')}
+                className="btn-solid"
+              >
+                <Sparkles size={15} aria-hidden="true" />
+                <span>Explore Calendar &amp; Content</span>
+                <ArrowDown size={15} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onSwitchView('professional')}
+                className="btn-outline"
+              >
+                <Briefcase size={15} aria-hidden="true" />
+                <span>{viewConfig?.switchButtonLabel || 'View Professional Summary'}</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            </>
+          ) : (
+            <>
+              {canOpenResume ? (
                 <>
-                  <button
-                    type="button"
-                    onClick={() => onSwitchView('professional')}
+                  <a
+                    href={resumeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="btn-solid"
                   >
-                    <Briefcase size={16} aria-hidden="true" />
-                    <span>{viewConfig?.switchButtonLabel || 'View Professional Summary'}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => scrollToTarget('#content')}
+                    <FileText size={16} aria-hidden="true" />
+                    <span>{heroActions?.resume?.label || 'View Resume'}</span>
+                  </a>
+                  <a
+                    href={resumeHref}
+                    download="Vivek_Kumar_Kushwaha_Resume.pdf"
                     className="btn-outline"
+                    aria-label="Download Resume PDF"
                   >
-                    <Sparkles size={15} aria-hidden="true" />
-                    <span>Browse Reels &amp; Reports</span>
-                  </button>
+                    <Download size={15} aria-hidden="true" />
+                    <span>Download</span>
+                  </a>
                 </>
               ) : (
-                <>
-                  {canOpenResume ? (
-                    <>
-                      <a
-                        href={resumeHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-solid"
-                      >
-                        <FileText size={16} aria-hidden="true" />
-                        <span>{heroActions?.resume?.label || 'View Resume'}</span>
-                      </a>
-                      <a
-                        href={resumeHref}
-                        download="Vivek_Kumar_Kushwaha_Resume.pdf"
-                        className="btn-outline"
-                        aria-label="Download Resume PDF"
-                        title="Download Resume PDF"
-                      >
-                        <Download size={15} aria-hidden="true" />
-                        <span>Download</span>
-                      </a>
-                    </>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => scrollToTarget('#experience')}
-                      className="btn-solid"
-                      title={profile.resumePlaceholderNote}
-                    >
-                      <FileText size={16} aria-hidden="true" />
-                      <span>{heroActions?.resume?.label || 'View Resume'}</span>
-                    </button>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => onSwitchView('content')}
-                    className="btn-outline"
-                  >
-                    <Sparkles size={15} aria-hidden="true" />
-                    <span>{viewConfig?.switchButtonLabel || 'View Content Creation'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => scrollToTarget('#contact')}
-                    className="btn-ghost"
-                  >
-                    <Mail size={15} aria-hidden="true" />
-                    <span>Connect</span>
-                  </button>
-                </>
+                <button
+                  type="button"
+                  onClick={() => scrollToTarget('#experience')}
+                  className="btn-solid"
+                >
+                  <FileText size={16} aria-hidden="true" />
+                  <span>{heroActions?.resume?.label || 'View Resume'}</span>
+                </button>
               )}
-            </div>
 
-            {/* Dynamic summary strip for Content Creation mode */}
-            {isContentView && creatorMetrics.totalPosts > 0 && (
-              <div className="pt-3 flex flex-wrap gap-3">
-                <div className="px-4 py-2.5 rounded-xl border border-stone-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
-                  <span className="text-lg font-bold text-zinc-900 dark:text-slate-50">
-                    {creatorMetrics.totalPosts}
-                  </span>
-                  <span className="ml-2 text-xs text-stone-500 dark:text-slate-400">
-                    Published Posts
-                  </span>
-                </div>
-                {creatorMetrics.totalViews && (
-                  <div className="px-4 py-2.5 rounded-xl border border-stone-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
-                    <span className="text-lg font-bold text-zinc-900 dark:text-slate-50">
-                      {creatorMetrics.totalViews}
-                    </span>
-                    <span className="ml-2 text-xs text-stone-500 dark:text-slate-400">
-                      Reel Views
-                    </span>
-                  </div>
-                )}
-                {creatorMetrics.totalLikes && (
-                  <div className="px-4 py-2.5 rounded-xl border border-stone-200 bg-white dark:border-slate-800 dark:bg-slate-900/70">
-                    <span className="text-lg font-bold text-zinc-900 dark:text-slate-50">
-                      {creatorMetrics.totalLikes}
-                    </span>
-                    <span className="ml-2 text-xs text-stone-500 dark:text-slate-400">
-                      Reel Likes
-                    </span>
-                  </div>
-                )}
-              </div>
-            )}
+              <button
+                type="button"
+                onClick={() => onSwitchView('content')}
+                className="btn-outline"
+              >
+                <Sparkles size={15} aria-hidden="true" />
+                <span>{viewConfig?.switchButtonLabel || 'View Content Creation'}</span>
+              </button>
 
-            {/* Quick Socials */}
-            {heroSocials.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 pt-2">
-                {heroSocials.map((link) => (
-                  <a
-                    key={link.id || link.platform}
-                    {...getExternalLinkProps(link.url)}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-stone-200 bg-white text-xs font-medium text-stone-600 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-indigo-300 transition-colors"
-                    aria-label={`${link.platform} profile`}
-                  >
-                    <SocialIcon name={link.icon || link.platform} className="w-3.5 h-3.5" />
-                    <span>{link.handle || link.platform}</span>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Profile Portrait */}
-          <div className="lg:col-span-5 flex lg:justify-end">
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[22rem] lg:h-[22rem] rounded-3xl overflow-hidden border border-stone-200 bg-white shadow-xl shadow-stone-900/5 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none">
-              <SmartImage
-                src={profile.profileImage}
-                alt={profile.profileImageAlt || profile.name}
-                fallbackText={initials || 'VK'}
-                loading="eager"
-                className="w-full h-full object-cover"
-                fallbackClassName="w-full h-full text-6xl"
-              />
-            </div>
-          </div>
+              <button
+                type="button"
+                onClick={() => scrollToTarget('#contact')}
+                className="btn-ghost"
+              >
+                <Mail size={15} aria-hidden="true" />
+                <span>Connect</span>
+              </button>
+            </>
+          )}
         </div>
+
+        {/* Location subtle metadata */}
+        {profile.location && (
+          <div className="mt-7 flex items-center justify-center gap-4 text-xs font-mono text-stone-500 dark:text-slate-500">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin size={13} className="text-indigo-500 dark:text-indigo-400" aria-hidden="true" />
+              {profile.location}
+            </span>
+            {!isContentView && profile.experienceBadge && (
+              <span>· {profile.experienceBadge}</span>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Subtle scroll cue to next section */}
+      <div className="mt-12 flex justify-center">
+        <button
+          type="button"
+          onClick={() => scrollToTarget(isContentView ? '#calendar' : '#about')}
+          className="inline-flex flex-col items-center gap-1 text-[11px] font-mono uppercase tracking-[0.16em] text-stone-400 hover:text-indigo-600 dark:text-slate-500 dark:hover:text-indigo-400 transition-colors"
+          aria-label={isContentView ? 'Scroll to Content Calendar' : 'Scroll to About'}
+        >
+          <span>{isContentView ? 'Scroll to Calendar & Content' : 'Scroll to Experience'}</span>
+          <ArrowDown size={14} className="animate-bounce" aria-hidden="true" />
+        </button>
       </div>
     </section>
   );

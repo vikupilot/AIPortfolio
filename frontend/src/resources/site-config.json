@@ -35,8 +35,8 @@
       "label": "Content Creation",
       "shortLabel": "Content",
       "eyebrow": "Tech Content Creator · @ai.by.viku & AiPulse",
-      "headline": "Breaking down AI, cybersecurity & emerging tech.",
-      "description": "Welcome to my portfolio. This side highlights my content creation journey — short-form Instagram reels, YouTube deep dives, and source reports. Switch anytime to view my 7+ year Senior Software Engineer career summary.",
+      "headline": "Breaking down AI, Cybersecurity & Emerging Tech — simply.",
+      "description": "Every week I share bite-sized Instagram reels, YouTube Shorts, and the real source reports behind them. Explore my latest posts below, or switch anytime to view my 7+ year Senior Software Engineer career.",
       "switchButtonLabel": "View Professional Summary"
     },
     "professional": {
@@ -44,8 +44,8 @@
       "label": "Professional Summary",
       "shortLabel": "Engineering",
       "eyebrow": "Senior Software Engineer · 7+ Years Experience",
-      "headline": "Building scalable distributed systems & agentic workflows.",
-      "description": "Welcome to my engineering profile — Java, Spring Boot, Microservices, React, Azure, Kubernetes, and AI-powered test automation. Switch back anytime to explore my reels, videos, and research reports.",
+      "headline": "Senior Software Engineer building scalable distributed systems.",
+      "description": "7+ years designing high-throughput Java, Spring Boot, Microservices, React, Azure & Kubernetes platforms — plus AI-powered agentic workflows. Switch back anytime to explore my content creation journey.",
       "switchButtonLabel": "View Content Creation"
     }
   },
