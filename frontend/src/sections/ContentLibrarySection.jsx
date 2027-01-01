@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Calendar, Eye, FileText } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import ContentCalendar from '../components/ContentCalendar';
+import PromptModal from '../components/PromptModal';
 import SmartImage from '../components/SmartImage';
 import SocialIcon from '../components/SocialIcon';
 import { formatDisplayDate, getExternalLinkProps, isSafeUrl } from '../utils/urls';
@@ -10,6 +11,7 @@ import { useInView } from '../hooks/useInView';
 const ContentLibrarySection = ({ contentLibrary, config }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedDate, setSelectedDate] = useState('');
+  const [activePromptEntry, setActivePromptEntry] = useState(null);
   const cardsRef = useRef(null);
   const [ref, isVisible] = useInView();
 
@@ -141,6 +143,10 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
               {filteredEntries.map((item) => {
                 const tags = Array.isArray(item.tags) ? item.tags : [];
                 const hasReport = isSafeUrl(item.reportUrl);
+                const hasPrompt = Boolean(
+                  (typeof item.reportPrompt === 'string' && item.reportPrompt.trim()) ||
+                    (item.reportPrompt && typeof item.reportPrompt === 'object' && item.reportPrompt.text)
+                );
                 const hasVideo = isSafeUrl(item.videoUrl);
                 const hasReel = isSafeUrl(item.reelUrl);
 
@@ -228,6 +234,16 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
                             <FileText size={13} aria-hidden="true" />
                             <span>{reportLabel}</span>
                           </a>
+                        ) : hasPrompt ? (
+                          <button
+                            type="button"
+                            onClick={() => setActivePromptEntry(item)}
+                            className="btn-solid !px-2 !py-2 !text-xs !gap-1.5"
+                            title="View & copy prompt"
+                          >
+                            <FileText size={13} aria-hidden="true" />
+                            <span>{reportLabel}</span>
+                          </button>
                         ) : (
                           <span
                             className="btn-disabled"
@@ -287,6 +303,14 @@ const ContentLibrarySection = ({ contentLibrary, config }) => {
           )}
         </div>
       </div>
+
+      {activePromptEntry && (
+        <PromptModal
+          promptData={activePromptEntry.reportPrompt}
+          entryTitle={activePromptEntry.title}
+          onClose={() => setActivePromptEntry(null)}
+        />
+      )}
     </section>
   );
 };
