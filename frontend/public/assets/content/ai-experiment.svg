@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0f1021"/>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e2240" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="aiGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <circle cx="600" cy="170" r="185" fill="url(#aiGlow)"/>
+  <!-- Stylized Morse Code signal bars -->
+  <g transform="translate(460 118)">
+    <rect x="0" y="0" width="16" height="16" rx="8" fill="#818cf8"/>
+    <rect x="28" y="0" width="52" height="16" rx="8" fill="#38bdf8"/>
+    <rect x="92" y="0" width="16" height="16" rx="8" fill="#818cf8"/>
+    <rect x="120" y="0" width="52" height="16" rx="8" fill="#34d399"/>
+    <rect x="184" y="0" width="16" height="16" rx="8" fill="#818cf8"/>
+
+    <rect x="0" y="42" width="52" height="16" rx="8" fill="#38bdf8"/>
+    <rect x="64" y="42" width="16" height="16" rx="8" fill="#818cf8"/>
+    <rect x="92" y="42" width="16" height="16" rx="8" fill="#818cf8"/>
+    <rect x="120" y="42" width="16" height="16" rx="8" fill="#818cf8"/>
+    <rect x="148" y="42" width="52" height="16" rx="8" fill="#34d399"/>
+
+    <rect x="0" y="84" width="16" height="16" rx="8" fill="#34d399"/>
+    <rect x="28" y="84" width="16" height="16" rx="8" fill="#34d399"/>
+    <rect x="56" y="84" width="52" height="16" rx="8" fill="#818cf8"/>
+    <rect x="120" y="84" width="52" height="16" rx="8" fill="#38bdf8"/>
+    <rect x="184" y="84" width="16" height="16" rx="8" fill="#818cf8"/>
+  </g>
+  <text x="56" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#818cf8" letter-spacing="2">AI EXPERIMENT · 2027</text>
+  <text x="56" y="384" font-family="Inter, sans-serif" font-size="30" font-weight="700" fill="#fafafa">ChatGPT Morse Code Roast</text>
+</svg>

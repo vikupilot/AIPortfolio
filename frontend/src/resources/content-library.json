@@ -11,6 +11,26 @@
   ],
   "entries": [
     {
+      "id": "ep-05-chatgpt-morse-code-roast",
+      "seriesTag": "Ep. 05",
+      "title": "Can ChatGPT roast you in Morse Code?",
+      "description": "2027 AI experiment testing whether ChatGPT can decode a Morse code prompt and deliver a roast in Indian slang.",
+      "category": "AI",
+      "thumbnail": "/assets/content/ai-experiment.svg",
+      "publishedDate": "2027-01-01",
+      "reelUrl": "https://www.instagram.com/reel/DhpT83dp4z2/",
+      "stats": {
+        "views": "302"
+      },
+      "tags": [
+        "ChatGPT",
+        "AI Experiment",
+        "Morse Code",
+        "New Year",
+        "ai.by.viku"
+      ]
+    },
+    {
       "id": "ep-04-nasa-iss-spacewalk-104",
       "seriesTag": "Ep. 04",
       "title": "1 connector, 3 spacewalks: NASA ISS repair",
